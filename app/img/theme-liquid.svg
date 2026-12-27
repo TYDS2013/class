@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="液态玻璃样式预览">
+  <defs>
+    <linearGradient id="lbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E8F4FF"/>
+      <stop offset="0.52" stop-color="#F5F8FF"/>
+      <stop offset="1" stop-color="#E6F8FF"/>
+    </linearGradient>
+    <radialGradient id="lb1" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#66ADFF" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#66ADFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="lb2" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#9B8CFF" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#9B8CFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="lb3" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#6BE0D2" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#6BE0D2" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lacc" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4BA3FF"/>
+      <stop offset="1" stop-color="#1B6CE5"/>
+    </linearGradient>
+    <linearGradient id="lglass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.84"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.52"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="200" rx="16" fill="url(#lbg)"/>
+  <circle cx="54" cy="46" r="74" fill="url(#lb1)"/>
+  <circle cx="274" cy="40" r="64" fill="url(#lb2)"/>
+  <circle cx="36" cy="176" r="68" fill="url(#lb3)"/>
+  <circle cx="292" cy="168" r="56" fill="url(#lb1)" opacity="0.7"/>
+  <rect x="14" y="14" width="292" height="34" rx="17" fill="url(#lglass)" stroke="#FFFFFF" stroke-opacity="0.9"/>
+  <rect x="26" y="24" width="13" height="13" rx="4.5" fill="url(#lacc)"/>
+  <rect x="47" y="27" width="74" height="7" rx="3.5" fill="#10233F" opacity="0.82"/>
+  <rect x="218" y="23" width="34" height="16" rx="8" fill="#FFFFFF" fill-opacity="0.52" stroke="#FFFFFF" stroke-opacity="0.8"/>
+  <rect x="258" y="23" width="38" height="16" rx="8" fill="url(#lacc)"/>
+  <rect x="14" y="58" width="66" height="126" rx="18" fill="url(#lglass)" stroke="#FFFFFF" stroke-opacity="0.9"/>
+  <rect x="22" y="68" width="50" height="20" rx="10" fill="url(#lacc)"/>
+  <rect x="22" y="96" width="50" height="8" rx="4" fill="#FFFFFF" fill-opacity="0.58"/>
+  <rect x="22" y="112" width="38" height="8" rx="4" fill="#FFFFFF" fill-opacity="0.48"/>
+  <rect x="22" y="128" width="44" height="8" rx="4" fill="#FFFFFF" fill-opacity="0.48"/>
+  <rect x="90" y="58" width="216" height="126" rx="20" fill="url(#lglass)" stroke="#FFFFFF" stroke-opacity="0.95"/>
+  <rect x="104" y="72" width="62" height="8" rx="4" fill="#10233F" opacity="0.8"/>
+  <rect x="256" y="70" width="36" height="12" rx="6" fill="#FFFFFF" fill-opacity="0.55"/>
+  <rect x="106" y="94" width="56" height="32" rx="12" fill="#FFFFFF" fill-opacity="0.5" stroke="#FFFFFF" stroke-opacity="0.95"/>
+  <rect x="170" y="94" width="56" height="32" rx="12" fill="#E3F0FF" fill-opacity="0.78" stroke="#FFFFFF" stroke-opacity="0.95"/>
+  <rect x="234" y="94" width="56" height="32" rx="12" fill="#E0F6EC" fill-opacity="0.74" stroke="#FFFFFF" stroke-opacity="0.95"/>
+  <rect x="106" y="134" width="56" height="32" rx="12" fill="#FFF3DF" fill-opacity="0.78" stroke="#FFFFFF" stroke-opacity="0.95"/>
+  <rect x="170" y="134" width="56" height="32" rx="12" fill="#FFFFFF" fill-opacity="0.45" stroke="#FFFFFF" stroke-opacity="0.9"/>
+  <rect x="234" y="134" width="56" height="32" rx="12" fill="#FDE9E8" fill-opacity="0.76" stroke="#FFFFFF" stroke-opacity="0.95"/>
+  <rect x="118" y="105" width="32" height="5" rx="2.5" fill="#1C7CFF"/>
+  <rect x="182" y="105" width="32" height="5" rx="2.5" fill="#25A56A"/>
+  <rect x="246" y="105" width="32" height="5" rx="2.5" fill="#637893"/>
+  <rect x="118" y="145" width="32" height="5" rx="2.5" fill="#E59A28"/>
+  <rect x="182" y="145" width="32" height="5" rx="2.5" fill="#637893"/>
+  <rect x="246" y="145" width="32" height="5" rx="2.5" fill="#E15752"/>
+  <path d="M108 98 C128 94 152 94 164 98" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.9"/>
+  <path d="M108 138 C128 134 152 134 164 138" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+</svg>

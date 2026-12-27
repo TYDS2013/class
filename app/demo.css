@@ -1,0 +1,26 @@
+/* 在线演示版提示条（仅演示副本） */
+.demo-banner {
+  position: fixed; left: 16px; bottom: 16px; z-index: 99000;
+  max-width: min(720px, calc(100vw - 32px));
+  display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px;
+  padding: 9px 12px; border-radius: 12px;
+  background: rgba(255, 255, 255, 0.96); color: #1f2733;
+  border: 1px solid #c9d2de;
+  box-shadow: 0 8px 24px rgba(24, 39, 75, 0.16);
+  font-family: "ChillRoundGothic", "YouYuan", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+  font-size: 12px; line-height: 1.5;
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+.demo-banner-dot { width: 8px; height: 8px; border-radius: 50%; background: #2f9e68; box-shadow: 0 0 0 3px rgba(47, 158, 104, 0.16); flex: 0 0 auto; }
+.demo-banner strong { color: #2b4690; font-weight: 700; white-space: nowrap; }
+.demo-banner-text { color: #4a5568; flex: 1 1 240px; min-width: 0; }
+.demo-banner-actions { display: flex; flex-wrap: wrap; gap: 5px; margin-left: auto; }
+.demo-banner-btn { display: inline-flex; align-items: center; justify-content: center; padding: 4px 10px; border-radius: 8px; border: 1px solid #d5deea; background: #f6f8fb; color: #2b4690; font-size: 11px; font-weight: 700; cursor: pointer; text-decoration: none; font-family: inherit; }
+.demo-banner-btn:hover { background: #eef3fb; border-color: #b8c9e6; }
+.demo-banner-btn.primary { background: #3d5fc4; border-color: #3d5fc4; color: #ffffff; }
+.demo-banner-btn.primary:hover { background: #2f4da8; }
+@media (max-width: 720px) {
+  .demo-banner { left: 8px; right: 8px; bottom: 8px; max-width: none; font-size: 11px; padding: 8px 10px; }
+  .demo-banner-actions { margin-left: 0; width: 100%; }
+  .demo-banner-text { flex-basis: 100%; }
+}

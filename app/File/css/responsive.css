@@ -1,0 +1,90 @@
+/* ============================================================
+ *  File/css/responsive.css —— 全局响应式（1100px / 900px / 720px）
+ *  来源：原 File/style.css 第 1502-1587 行
+ *  ⚠ 本文件按 index.html 中的顺序加载，顺序不可随意调整
+ * ============================================================ */
+/* ============================================================
+ *  响应式
+ * ============================================================ */
+@media (max-width: 1100px) {
+    #attendancePanel .attendance-layout { grid-template-columns: 1fr 280px; }
+    .points-layout { grid-template-columns: 1fr 300px; }
+    .morning-layout { grid-template-columns: 1fr 300px; }
+    .dbmeter-layout { grid-template-columns: 1fr 300px; }
+}
+
+@media (max-width: 900px) {
+    #attendancePanel .attendance-layout,
+    .points-layout,
+    .morning-layout,
+    .dbmeter-layout {
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr auto;
+    }
+    #attendancePanel .attendance-right,
+    .points-right,
+    .morning-right,
+    .dbmeter-right { max-height: 40vh; }
+}
+
+@media (max-width: 720px) {
+    .app-container { padding: 6px; gap: 6px; }
+    .app-header { padding: 6px 10px; }
+    .app-header h1 { font-size: 15px; }
+    .current-time { font-size: 11px; padding: 3px 8px; }
+    .btn { padding: 4px 8px; font-size: 11px; }
+    .tab-nav-main .tab-btn { padding: 5px 10px; font-size: 12px; }
+    .card { padding: 8px; }
+    .card-title { font-size: 13px; margin-bottom: 6px; }
+    .teacher-desk-row { gap: 6px; margin: 2px 0 6px; }
+    .teacher-desk {
+        font-size: 11px;
+        letter-spacing: 4px;
+        text-indent: 4px;
+        padding: 5px 6px;
+    }
+    .side-seat { min-width: 36px; padding: 2px; }
+    .modal-box { padding: 16px; }
+
+    #studentsPanel .student-table-header,
+    #studentsPanel .student-table-row {
+        grid-template-columns: 1.5fr 1fr 1.2fr;
+    }
+    #studentsPanel .student-table-header > div:nth-child(4),
+    #studentsPanel .student-table-header > div:nth-child(5),
+    #studentsPanel .student-table-row > div:nth-child(4),
+    #studentsPanel .student-table-row > div:nth-child(5) {
+        grid-column: 1 / -1;
+    }
+
+    .student-search-input {
+        flex: 1 1 100%;
+        order: 10;
+    }
+
+    .settings-page {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+    .settings-sidebar {
+        flex-direction: row;
+        overflow-x: auto;
+        padding: 4px 0;
+    }
+    .settings-nav-item {
+        white-space: nowrap;
+        border-left: none;
+        border-bottom: 3px solid transparent;
+        padding: 6px 10px;
+    }
+    .settings-nav-item.active {
+        border-left: none;
+        border-bottom-color: var(--accent);
+    }
+    .settings-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .settings-row-control { width: 100%; }
+    .settings-input { width: 100%; }
+}

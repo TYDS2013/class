@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="no-js site-booting">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>数据管理、导入导出与备份｜班级管理看板 Wiki 教程</title>
+  <meta name="description" content="看板的数据全部保存在本地。了解支持的导入导出格式与备份方式，才能在换设备、换教室或遇到冰点还原时稳妥保留每一份记录。" />
+  <meta name="theme-color" content="#3d5fc4" />
+  <link rel="canonical" href="https://cjyj.top/class/wiki/data-backup.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="班级管理看板 Wiki" />
+  <meta property="og:title" content="数据管理、导入导出与备份｜班级管理看板 Wiki 教程" />
+  <meta property="og:description" content="看板的数据全部保存在本地。了解支持的导入导出格式与备份方式，才能在换设备、换教室或遇到冰点还原时稳妥保留每一份记录。" />
+  <meta property="og:url" content="https://cjyj.top/class/wiki/data-backup.html" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="stylesheet" href="../assets/theme.css" />
+  <link rel="stylesheet" href="../assets/wiki.css" />
+  <script>document.documentElement.classList.remove('no-js'); document.documentElement.classList.add('js');</script>
+  <script src="../assets/startup.js" defer></script>
+  <script src="../assets/wiki.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#wikiContent">跳到文章内容</a>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+  <div class="startup-veil" id="startupVeil" role="status" aria-label="正在打开 Wiki 教程">
+    <div class="veil-inner">
+      <div class="veil-logo" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M6 10c4-1 7 0 10 2 3-2 6-3 10-2v12c-4-1-7 0-10 2-3-2-6-3-10-2V10Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M16 12v12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="6.5" r="2" fill="#e7c987"/></svg></div>
+      <div class="veil-title">Wiki 教程</div>
+      <div class="veil-sub">班级管理看板使用指南 · 离线可用</div>
+      <div class="veil-bar" aria-hidden="true"><i></i></div>
+      <div class="veil-word">正在打开教程…</div>
+    </div>
+  </div>
+  <header class="site-header">
+    <a class="brand" href="../" aria-label="班级管理看板 首页">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M6 10c4-1 7 0 10 2 3-2 6-3 10-2v12c-4-1-7 0-10 2-3-2-6-3-10-2V10Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M16 12v12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="6.5" r="2" fill="#e7c987"/></svg></span>
+      <span class="brand-text">班级管理看板<small>CLASS BOARD · WIKI</small></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="展开导航"><span></span><span></span><span></span></button>
+    <nav class="site-nav" id="siteNav" aria-label="主导航">
+      <a href="../">官网首页</a>
+      <a href="../#pages">页面一览</a>
+      <a href="../#features">功能</a>
+      <a href="../#themes">主题</a>
+      <a href="index.html" class="is-current" aria-current="page">Wiki 教程</a>
+      <a href="../app/">在线体验</a>
+      <a class="nav-github" href="https://github.com/TYDS2013/class" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main id="main" class="wiki-main">
+    <div class="container">
+      <nav class="wiki-breadcrumb" aria-label="面包屑导航"><a href="../">官网首页</a><span>/</span><a href="index.html">Wiki 教程</a><span>/</span><span>数据管理、导入导出与备份</span></nav>
+      <div class="wiki-layout">
+        <div class="wiki-side-wrap">
+          <button class="wiki-side-toggle" id="wikiSideToggle" type="button" aria-expanded="false" aria-controls="wikiSidebar">教程分类 <span>展开分类 ▾</span></button>
+          <aside class="wiki-sidebar" id="wikiSidebar" aria-label="教程分类"><a class="side-home" href="index.html"><i>W</i> Wiki 总览</a><div class="side-title">开始使用</div><div class="side-group"><a class="side-link" href="getting-started.html">快速开始与离线启动</a></div><div class="side-title">看板功能</div><div class="side-group"><a class="side-link" href="home.html">首页与课程表</a><a class="side-link" href="attendance.html">点名面板与座位图</a><a class="side-link" href="points.html">积分考核</a><a class="side-link" href="morning.html">早读管理</a><a class="side-link" href="lottery.html">抽奖</a><a class="side-link" href="dbmeter.html">分贝仪</a><a class="side-link" href="students.html">学生数据</a></div><div class="side-title">数据与主题</div><div class="side-group"><a class="side-link" href="settings-theme.html">设置与主题外观</a><a class="side-link is-current" href="data-backup.html" aria-current="page">数据管理、导入导出与备份</a></div><div class="side-title">帮助</div><div class="side-group"><a class="side-link" href="faq.html">常见问题</a></div><div class="side-foot"><a class="primary" href="../app/">在线体验看板 ↗</a><a href="../">返回官网首页</a></div></aside>
+        </div>
+        <article class="wiki-article" id="wikiContent">
+          <div class="wiki-kicker">数据与主题</div>
+          <h1>数据管理、导入导出与备份</h1>
+          <p class="wiki-lead">看板的数据全部保存在本地。了解支持的导入导出格式与备份方式，才能在换设备、换教室或遇到冰点还原时稳妥保留每一份记录。</p>
+          <div class="wiki-meta"><span>班级管理看板 V2.1</span><span>最近更新：2026-12-27</span><span>适用于：官网 / Wiki / 本地看板</span></div>
+          
+<h2>数据存在哪里</h2>
+<p>启动器把浏览器数据目录设为看板同级的 <code>EdgeData</code>，学生、积分、日程、课程表、标签、主题设置、管理员信息与归档都保存在这里。看板没有云同步，也不会把班级数据上传到任何服务器。</p>
+<h2>冰点还原与数据保留</h2>
+<div class="wiki-warn"><strong>注意：</strong>冰点还原主要是还原被冻结的冰点盘（通常是系统盘 C:），不会还原未被冻结的数据盘。请把看板整个文件夹放在不被冻结的盘（如 D:）并保留随行 <code>EdgeData</code>；如需迁移数据，把整个文件夹或导出的完整 JSON 备份移到不被冻结的盘。如果整个磁盘都会被还原，请把 JSON 备份导出到其他磁盘或 U 盘。</div>
+<h2>支持的导入导出格式</h2>
+<table class="wiki-table"><thead><tr><th>用途</th><th>格式与说明</th></tr></thead><tbody>
+<tr><td>完整备份</td><td><code>.json</code>：包含学生、积分、日程、课程表、标签、主题设置与归档等完整数据；用于换设备或重装前备份。</td></tr>
+<tr><td>学生名单</td><td>支持导入 <code>.xlsx</code> / <code>.xlsm</code>（第一个工作表）与 <code>.csv</code> / <code>.tsv</code> / <code>.txt</code>（UTF-8 / GBK），去重后添加；可导出 CSV。</td></tr>
+<tr><td>座位表</td><td>按模板导入/导出 CSV，识别讲台、过道与座位位置。</td></tr>
+<tr><td>课程表</td><td>按时间与星期模板导入 <code>.xlsx/.xlsm/.csv/.tsv/.txt</code>，也可导出 CSV。</td></tr>
+<tr><td>积分明细</td><td>可导出 CSV 用于留档或表格统计。</td></tr>
+</tbody></table>
+<p>旧版二进制 <code>.xls</code> 无法直接读取，请先另存为 <code>.xlsx</code> 或 CSV。导入弹窗都提供示例说明与可下载模板，并在真正写入前展示预览；所有导入、恢复与清空操作都需要管理员验证。</p>
+<h2>迁移到另一台设备</h2>
+<ol class="wiki-steps"><li>在原设备的“设置 → 数据管理”中导出完整数据备份（JSON），同时可以按需导出名单、座位表、课程表 CSV。</li><li>把看板文件夹或 JSON 备份复制到新设备的不被冻结磁盘；直接复制整个文件夹时请确认包含 <code>EdgeData</code>。</li><li>在新设备双击 <code>启动看板.bat</code>。如果是全新看板，进入“数据管理 → 导入完整数据备份”，选择 JSON 文件并确认恢复。</li><li>打开首页、点名与积分并核对数据；确认无误后，把这份备份再存一份到其他盘作为保险。</li></ol>
+<h2>归档与危险操作</h2>
+<p>“设置 → 归档管理”可集中查看与清理历史点名、抽奖、分贝时段与早读等归档；“设置 → 危险操作”用于清空数据等不可撤销操作，执行前请务必先导出完整 JSON 备份。</p>
+<h2>在线演示版说明</h2>
+<p><a href="../app/">在线演示版</a>只用于体验界面与操作，使用虚构示例数据，不读取也不接收你的真实班级数据；演示中的修改只保存在当前浏览器，可在页面左下角随时“重置演示数据”。正式使用请下载本地看板。</p>
+
+          <nav class="wiki-article-nav" aria-label="文章导航"><a href="settings-theme.html"><span>上一篇</span>← 设置与主题外观</a><a class="next" href="faq.html"><span>下一篇</span>常见问题 →</a></nav>
+        </article>
+        <aside class="wiki-toc" aria-label="本页目录">
+          <div class="toc-card">
+            <div class="toc-head">本页目录</div>
+            <nav id="tocNav" class="toc-nav" aria-label="本页章节"></nav>
+            <div class="toc-actions"><a href="../app/">在线体验看板 ↗</a><a href="index.html">Wiki 总览</a><a href="#">回到顶部 ↑</a></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M6 10c4-1 7 0 10 2 3-2 6-3 10-2v12c-4-1-7 0-10 2-3-2-6-3-10-2V10Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M16 12v12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="6.5" r="2" fill="#e7c987"/></svg></span>
+      <div><strong>班级管理看板</strong><span>把课堂的琐碎，留在讲台这一块屏上。</span></div>
+    </div>
+    <nav class="footer-nav" aria-label="页脚导航">
+      <a href="../#why">为什么</a><a href="../#features">功能</a><a href="../#pages">页面一览</a><a href="../#offline">离线</a><a href="../#transfer">导入导出</a><a href="../#themes">主题</a><a href="index.html">Wiki 教程</a><a href="../app/">在线体验</a><a href="https://github.com/TYDS2013/class" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </nav>
+    <div class="footer-copy"><span>© 2026 TYDS2013 · 班级管理看板 V2.1</span><span>本地离线 · 为课堂而生</span></div>
+  </div>
+</footer>
+</body>
+</html>

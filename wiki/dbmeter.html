@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="no-js site-booting">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>分贝仪｜班级管理看板 Wiki 教程</title>
+  <meta name="description" content="用教室麦克风实时检测音量：超过设定阈值时提醒，停止后保存分贝记录，并按时间段归档。" />
+  <meta name="theme-color" content="#3d5fc4" />
+  <link rel="canonical" href="https://cjyj.top/class/wiki/dbmeter.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="班级管理看板 Wiki" />
+  <meta property="og:title" content="分贝仪｜班级管理看板 Wiki 教程" />
+  <meta property="og:description" content="用教室麦克风实时检测音量：超过设定阈值时提醒，停止后保存分贝记录，并按时间段归档。" />
+  <meta property="og:url" content="https://cjyj.top/class/wiki/dbmeter.html" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="stylesheet" href="../assets/theme.css" />
+  <link rel="stylesheet" href="../assets/wiki.css" />
+  <script>document.documentElement.classList.remove('no-js'); document.documentElement.classList.add('js');</script>
+  <script src="../assets/startup.js" defer></script>
+  <script src="../assets/wiki.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#wikiContent">跳到文章内容</a>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+  <div class="startup-veil" id="startupVeil" role="status" aria-label="正在打开 Wiki 教程">
+    <div class="veil-inner">
+      <div class="veil-logo" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M6 10c4-1 7 0 10 2 3-2 6-3 10-2v12c-4-1-7 0-10 2-3-2-6-3-10-2V10Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M16 12v12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="6.5" r="2" fill="#e7c987"/></svg></div>
+      <div class="veil-title">Wiki 教程</div>
+      <div class="veil-sub">班级管理看板使用指南 · 离线可用</div>
+      <div class="veil-bar" aria-hidden="true"><i></i></div>
+      <div class="veil-word">正在打开教程…</div>
+    </div>
+  </div>
+  <header class="site-header">
+    <a class="brand" href="../" aria-label="班级管理看板 首页">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M6 10c4-1 7 0 10 2 3-2 6-3 10-2v12c-4-1-7 0-10 2-3-2-6-3-10-2V10Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M16 12v12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="6.5" r="2" fill="#e7c987"/></svg></span>
+      <span class="brand-text">班级管理看板<small>CLASS BOARD · WIKI</small></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="展开导航"><span></span><span></span><span></span></button>
+    <nav class="site-nav" id="siteNav" aria-label="主导航">
+      <a href="../">官网首页</a>
+      <a href="../#pages">页面一览</a>
+      <a href="../#features">功能</a>
+      <a href="../#themes">主题</a>
+      <a href="index.html" class="is-current" aria-current="page">Wiki 教程</a>
+      <a href="../app/">在线体验</a>
+      <a class="nav-github" href="https://github.com/TYDS2013/class" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main id="main" class="wiki-main">
+    <div class="container">
+      <nav class="wiki-breadcrumb" aria-label="面包屑导航"><a href="../">官网首页</a><span>/</span><a href="index.html">Wiki 教程</a><span>/</span><span>分贝仪</span></nav>
+      <div class="wiki-layout">
+        <div class="wiki-side-wrap">
+          <button class="wiki-side-toggle" id="wikiSideToggle" type="button" aria-expanded="false" aria-controls="wikiSidebar">教程分类 <span>展开分类 ▾</span></button>
+          <aside class="wiki-sidebar" id="wikiSidebar" aria-label="教程分类"><a class="side-home" href="index.html"><i>W</i> Wiki 总览</a><div class="side-title">开始使用</div><div class="side-group"><a class="side-link" href="getting-started.html">快速开始与离线启动</a></div><div class="side-title">看板功能</div><div class="side-group"><a class="side-link" href="home.html">首页与课程表</a><a class="side-link" href="attendance.html">点名面板与座位图</a><a class="side-link" href="points.html">积分考核</a><a class="side-link" href="morning.html">早读管理</a><a class="side-link" href="lottery.html">抽奖</a><a class="side-link is-current" href="dbmeter.html" aria-current="page">分贝仪</a><a class="side-link" href="students.html">学生数据</a></div><div class="side-title">数据与主题</div><div class="side-group"><a class="side-link" href="settings-theme.html">设置与主题外观</a><a class="side-link" href="data-backup.html">数据管理、导入导出与备份</a></div><div class="side-title">帮助</div><div class="side-group"><a class="side-link" href="faq.html">常见问题</a></div><div class="side-foot"><a class="primary" href="../app/">在线体验看板 ↗</a><a href="../">返回官网首页</a></div></aside>
+        </div>
+        <article class="wiki-article" id="wikiContent">
+          <div class="wiki-kicker">看板功能 · 分贝仪</div>
+          <h1>分贝仪</h1>
+          <p class="wiki-lead">用教室麦克风实时检测音量：超过设定阈值时提醒，停止后保存分贝记录，并按时间段归档。</p>
+          <div class="wiki-meta"><span>班级管理看板 V2.1</span><span>最近更新：2026-12-27</span><span>适用于：官网 / Wiki / 本地看板</span></div>
+          
+<h2>开始检测</h2>
+<p>点击顶部“分贝仪”。进入面板后点击开始按钮，浏览器会请求麦克风权限，允许后看板实时显示当前分贝数值与变化。</p>
+<div class="wiki-warn"><strong>注意：</strong>如果浏览器没有弹出麦克风权限或没有声音输入，请检查系统隐私设置是否允许 Edge/Chrome 使用麦克风；在希沃白板上也要确认已接入并启用麦克风。</div>
+<h2>阈值提醒</h2>
+<p>当音量超过设定阈值时，看板会给出提醒，帮助维持教室安静。阈值、提醒冷却时间等参数可以在“设置 → 分贝仪”中调整，建议结合教室环境测试后再确定。</p>
+<h2>分贝记录与归档</h2>
+<ul>
+<li><strong>分贝记录</strong>：记录本次检测过程中的关键数值与变化。</li>
+<li><strong>停止检测</strong>：结束本次检测后会保存一条分贝时段记录。</li>
+<li><strong>时间段归档</strong>：历史记录可在分贝仪面板或“设置 → 归档管理”中查看、删除或清空。</li>
+</ul>
+<h2>使用小建议</h2>
+<p>分贝仪依赖麦克风输入，测量结果受麦克风灵敏度、摆放位置与环境噪声影响，适合做课堂音量的相对提醒，不替代专业声级计。离线时同样可用，无需网络。</p>
+
+          <nav class="wiki-article-nav" aria-label="文章导航"><a href="lottery.html"><span>上一篇</span>← 抽奖</a><a class="next" href="students.html"><span>下一篇</span>学生数据 →</a></nav>
+        </article>
+        <aside class="wiki-toc" aria-label="本页目录">
+          <div class="toc-card">
+            <div class="toc-head">本页目录</div>
+            <nav id="tocNav" class="toc-nav" aria-label="本页章节"></nav>
+            <div class="toc-actions"><a href="../app/">在线体验看板 ↗</a><a href="index.html">Wiki 总览</a><a href="#">回到顶部 ↑</a></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M6 10c4-1 7 0 10 2 3-2 6-3 10-2v12c-4-1-7 0-10 2-3-2-6-3-10-2V10Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M16 12v12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="6.5" r="2" fill="#e7c987"/></svg></span>
+      <div><strong>班级管理看板</strong><span>把课堂的琐碎，留在讲台这一块屏上。</span></div>
+    </div>
+    <nav class="footer-nav" aria-label="页脚导航">
+      <a href="../#why">为什么</a><a href="../#features">功能</a><a href="../#pages">页面一览</a><a href="../#offline">离线</a><a href="../#transfer">导入导出</a><a href="../#themes">主题</a><a href="index.html">Wiki 教程</a><a href="../app/">在线体验</a><a href="https://github.com/TYDS2013/class" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </nav>
+    <div class="footer-copy"><span>© 2026 TYDS2013 · 班级管理看板 V2.1</span><span>本地离线 · 为课堂而生</span></div>
+  </div>
+</footer>
+</body>
+</html>

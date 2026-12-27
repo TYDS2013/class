@@ -191,7 +191,7 @@
   var THEME_INFO = {
     original: {
       name: '原版样式',
-      desc: '保留熟悉的蓝白节奏，把讲台的紫色渐变换成更克制的靛蓝与藏青，像一间收拾得刚刚好的教室。'
+      desc: '看板默认的原版样式：保留熟悉的蓝白主调，用克制的靛蓝、纯白卡片与清晰层级呈现内容，日常使用最耐看。'
     },
     ink: {
       name: '水墨样式',
@@ -348,6 +348,45 @@
     applyStyle('original');
   }
 
+  /* ---------- 页面一览：真实看板 8 个主页面截图 ---------- */
+  var PAGE_INFO = {
+    home: ['首页', '积分排行榜、当前时间、课程表与班级日程，四张卡片打开即见；顶部可一键隐藏小时钟。'],
+    attendance: ['点名面板', '座位图上点选学生切换「到班 / 离班」状态，点名记录自动汇总；可查看历史点名、清空点名并前往座位设置，右下角可把座位图整页放大。'],
+    points: ['积分考核', '在座位图多选学生，用积分标签快捷加分扣分或手动调整；右侧展示学生状况，下方可查看积分排名与积分表。'],
+    morning: ['早读管理', '用早读标签（表扬 / 批评各保留一个）标记学生，查看已标记名单，保存并应用到积分记录。'],
+    lottery: ['抽奖', '设置本轮中奖人数，点击开始 / 停止抽奖机；中奖名单即时展示，历史抽奖归档可回看。'],
+    dbmeter: ['分贝仪', '开始实时检测教室音量，超过阈值时提醒；停止后保存本次记录，历史时间段可在归档中回看。'],
+    students: ['学生数据', '搜索、添加、编辑或删除学生，安排与移出座位，查看学生积分；也可从表格导入或导出名单。'],
+    settings: ['设置', '按顺序管理首页、主题外观、座位设置、标签管理、抽奖、分贝仪、管理员、归档管理、数据管理、危险操作与关于。']
+  };
+  function initPagesGallery() {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.page-tab'));
+    var shot = document.getElementById('pageShot');
+    var title = document.getElementById('pageShotTitle');
+    var desc = document.getElementById('pageShotDesc');
+    if (!tabs.length || !shot) return;
+    tabs.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var key = btn.getAttribute('data-page');
+        var info = PAGE_INFO[key];
+        if (!info) return;
+        tabs.forEach(function (b) {
+          var active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        shot.classList.add('is-swapping');
+        window.setTimeout(function () {
+          shot.src = 'assets/screens/' + key + '.webp';
+          shot.alt = '班级管理看板' + info[0] + '（原版样式，虚构演示数据）';
+          if (title) title.textContent = info[0];
+          if (desc) desc.textContent = info[1];
+          shot.classList.remove('is-swapping');
+        }, 120);
+      });
+    });
+  }
+
   function init() {
     initNav();
     initScrollProgress();
@@ -357,6 +396,7 @@
     initHeroBoard();
     initStaticDemos();
     initThemeLab();
+    initPagesGallery();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

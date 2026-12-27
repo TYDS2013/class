@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="no-js site-booting">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>首页与课程表｜班级管理看板 Wiki 教程</title>
+  <meta name="description" content="打开看板默认进入“首页”。这一页由四张卡片组成：积分排行榜、当前时间、课程表与班级日程，顶部还提供导入、导出、撤销与恢复。" />
+  <meta name="theme-color" content="#3d5fc4" />
+  <link rel="canonical" href="https://cjyj.top/class/wiki/home.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="班级管理看板 Wiki" />
+  <meta property="og:title" content="首页与课程表｜班级管理看板 Wiki 教程" />
+  <meta property="og:description" content="打开看板默认进入“首页”。这一页由四张卡片组成：积分排行榜、当前时间、课程表与班级日程，顶部还提供导入、导出、撤销与恢复。" />
+  <meta property="og:url" content="https://cjyj.top/class/wiki/home.html" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="stylesheet" href="../assets/theme.css" />
+  <link rel="stylesheet" href="../assets/wiki.css" />
+  <script>document.documentElement.classList.remove('no-js'); document.documentElement.classList.add('js');</script>
+  <script src="../assets/startup.js" defer></script>
+  <script src="../assets/wiki.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#wikiContent">跳到文章内容</a>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+  <div class="startup-veil" id="startupVeil" role="status" aria-label="正在打开 Wiki 教程">
+    <div class="veil-inner">
+      <div class="veil-logo" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M6 10c4-1 7 0 10 2 3-2 6-3 10-2v12c-4-1-7 0-10 2-3-2-6-3-10-2V10Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M16 12v12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="6.5" r="2" fill="#e7c987"/></svg></div>
+      <div class="veil-title">Wiki 教程</div>
+      <div class="veil-sub">班级管理看板使用指南 · 离线可用</div>
+      <div class="veil-bar" aria-hidden="true"><i></i></div>
+      <div class="veil-word">正在打开教程…</div>
+    </div>
+  </div>
+  <header class="site-header">
+    <a class="brand" href="../" aria-label="班级管理看板 首页">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M6 10c4-1 7 0 10 2 3-2 6-3 10-2v12c-4-1-7 0-10 2-3-2-6-3-10-2V10Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M16 12v12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="6.5" r="2" fill="#e7c987"/></svg></span>
+      <span class="brand-text">班级管理看板<small>CLASS BOARD · WIKI</small></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="展开导航"><span></span><span></span><span></span></button>
+    <nav class="site-nav" id="siteNav" aria-label="主导航">
+      <a href="../">官网首页</a>
+      <a href="../#pages">页面一览</a>
+      <a href="../#features">功能</a>
+      <a href="../#themes">主题</a>
+      <a href="index.html" class="is-current" aria-current="page">Wiki 教程</a>
+      <a href="../app/">在线体验</a>
+      <a class="nav-github" href="https://github.com/TYDS2013/class" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main id="main" class="wiki-main">
+    <div class="container">
+      <nav class="wiki-breadcrumb" aria-label="面包屑导航"><a href="../">官网首页</a><span>/</span><a href="index.html">Wiki 教程</a><span>/</span><span>首页与课程表</span></nav>
+      <div class="wiki-layout">
+        <div class="wiki-side-wrap">
+          <button class="wiki-side-toggle" id="wikiSideToggle" type="button" aria-expanded="false" aria-controls="wikiSidebar">教程分类 <span>展开分类 ▾</span></button>
+          <aside class="wiki-sidebar" id="wikiSidebar" aria-label="教程分类"><a class="side-home" href="index.html"><i>W</i> Wiki 总览</a><div class="side-title">开始使用</div><div class="side-group"><a class="side-link" href="getting-started.html">快速开始与离线启动</a></div><div class="side-title">看板功能</div><div class="side-group"><a class="side-link is-current" href="home.html" aria-current="page">首页与课程表</a><a class="side-link" href="attendance.html">点名面板与座位图</a><a class="side-link" href="points.html">积分考核</a><a class="side-link" href="morning.html">早读管理</a><a class="side-link" href="lottery.html">抽奖</a><a class="side-link" href="dbmeter.html">分贝仪</a><a class="side-link" href="students.html">学生数据</a></div><div class="side-title">数据与主题</div><div class="side-group"><a class="side-link" href="settings-theme.html">设置与主题外观</a><a class="side-link" href="data-backup.html">数据管理、导入导出与备份</a></div><div class="side-title">帮助</div><div class="side-group"><a class="side-link" href="faq.html">常见问题</a></div><div class="side-foot"><a class="primary" href="../app/">在线体验看板 ↗</a><a href="../">返回官网首页</a></div></aside>
+        </div>
+        <article class="wiki-article" id="wikiContent">
+          <div class="wiki-kicker">看板功能 · 首页</div>
+          <h1>首页与课程表</h1>
+          <p class="wiki-lead">打开看板默认进入“首页”。这一页由四张卡片组成：积分排行榜、当前时间、课程表与班级日程，顶部还提供导入、导出、撤销与恢复。</p>
+          <div class="wiki-meta"><span>班级管理看板 V2.1</span><span>最近更新：2026-12-27</span><span>适用于：官网 / Wiki / 本地看板</span></div>
+          
+<h2>首页上的四张卡片</h2>
+<table class="wiki-table"><thead><tr><th>卡片</th><th>能做什么</th></tr></thead><tbody>
+<tr><td>积分排行榜</td><td>用领奖台展示积分前三名，显示名次、姓名与分数；点击“查看积分表”打开完整积分排名表。</td></tr>
+<tr><td>当前时间</td><td>显示实时时钟与日期；右上角“隐藏顶部时钟”可以控制顶部小时钟的显示。</td></tr>
+<tr><td>课程表</td><td>显示一周课程；导入后自动高亮当前课与下节课。未导入时提示导入或设置。</td></tr>
+<tr><td>班级日程</td><td>按时间列出班级日程；点击“+ 新增日程”添加，可 @ 多选学生，已添加的日程可删除。</td></tr>
+</tbody></table>
+<h2>顶部工具栏</h2>
+<p>页面最上方右侧有四个常用按钮：<span class="ui-tag">导出</span><span class="ui-tag">导入</span><span class="ui-tag">撤销</span><span class="ui-tag">恢复</span>。导入与导出也可以从“设置 → 数据管理”进入，修改类操作需要管理员验证。</p>
+<h2>课程表怎么用</h2>
+<h3>导入课程表</h3>
+<p>在首页“课程表”卡片点击“导入表格”，按模板准备一个表格：第一列是时间或节次，后续列是星期。看板支持 <code>.xlsx</code> / <code>.xlsm</code>（读取第一个工作表）与 <code>.csv</code> / <code>.tsv</code> / <code>.txt</code>，文本文件自动识别 UTF-8 与 GBK。导入前会先弹出预览，确认节数与天数后再点击“确认导入”。</p>
+<h3>设置上课天数</h3>
+<p>课程表卡片上的“设置”可以设置一周上课天数（如 5 天或 6 天），也可在“设置 → 首页”中调整。</p>
+<h3>清空或重新导入</h3>
+<p>已导入课程表后会出现“清空课程表”按钮；需要更新课表时，可以重新导入并覆盖，或先清空再导入。</p>
+<h2>班级日程</h2>
+<p>点击“+ 新增日程”填写时间与内容，并可在弹窗中 @ 选择相关学生。日程按时间排序展示，每条右侧有删除按钮；删除属于写操作，会要求管理员验证。</p>
+<h2>相关设置</h2>
+<p>“设置 → 首页”可以配置默认启动页、是否显示固定学生编号、顶部时钟等首页偏好。换主题请前往 <a href="settings-theme.html">设置与主题外观</a>。</p>
+
+          <nav class="wiki-article-nav" aria-label="文章导航"><a href="getting-started.html"><span>上一篇</span>← 快速开始与离线启动</a><a class="next" href="attendance.html"><span>下一篇</span>点名面板与座位图 →</a></nav>
+        </article>
+        <aside class="wiki-toc" aria-label="本页目录">
+          <div class="toc-card">
+            <div class="toc-head">本页目录</div>
+            <nav id="tocNav" class="toc-nav" aria-label="本页章节"></nav>
+            <div class="toc-actions"><a href="../app/">在线体验看板 ↗</a><a href="index.html">Wiki 总览</a><a href="#">回到顶部 ↑</a></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M6 10c4-1 7 0 10 2 3-2 6-3 10-2v12c-4-1-7 0-10 2-3-2-6-3-10-2V10Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M16 12v12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="6.5" r="2" fill="#e7c987"/></svg></span>
+      <div><strong>班级管理看板</strong><span>把课堂的琐碎，留在讲台这一块屏上。</span></div>
+    </div>
+    <nav class="footer-nav" aria-label="页脚导航">
+      <a href="../#why">为什么</a><a href="../#features">功能</a><a href="../#pages">页面一览</a><a href="../#offline">离线</a><a href="../#transfer">导入导出</a><a href="../#themes">主题</a><a href="index.html">Wiki 教程</a><a href="../app/">在线体验</a><a href="https://github.com/TYDS2013/class" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </nav>
+    <div class="footer-copy"><span>© 2026 TYDS2013 · 班级管理看板 V2.1</span><span>本地离线 · 为课堂而生</span></div>
+  </div>
+</footer>
+</body>
+</html>

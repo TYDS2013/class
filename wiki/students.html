@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="no-js site-booting">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>学生数据｜班级管理看板 Wiki 教程</title>
+  <meta name="description" content="学生数据是全班名单与座位的管理中心：搜索、添加、编辑、删除、安排或移出座位，查看积分，也可以从表格批量导入。" />
+  <meta name="theme-color" content="#3d5fc4" />
+  <link rel="canonical" href="https://cjyj.top/class/wiki/students.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="班级管理看板 Wiki" />
+  <meta property="og:title" content="学生数据｜班级管理看板 Wiki 教程" />
+  <meta property="og:description" content="学生数据是全班名单与座位的管理中心：搜索、添加、编辑、删除、安排或移出座位，查看积分，也可以从表格批量导入。" />
+  <meta property="og:url" content="https://cjyj.top/class/wiki/students.html" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="stylesheet" href="../assets/theme.css" />
+  <link rel="stylesheet" href="../assets/wiki.css" />
+  <script>document.documentElement.classList.remove('no-js'); document.documentElement.classList.add('js');</script>
+  <script src="../assets/startup.js" defer></script>
+  <script src="../assets/wiki.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#wikiContent">跳到文章内容</a>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+  <div class="startup-veil" id="startupVeil" role="status" aria-label="正在打开 Wiki 教程">
+    <div class="veil-inner">
+      <div class="veil-logo" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M6 10c4-1 7 0 10 2 3-2 6-3 10-2v12c-4-1-7 0-10 2-3-2-6-3-10-2V10Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M16 12v12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="6.5" r="2" fill="#e7c987"/></svg></div>
+      <div class="veil-title">Wiki 教程</div>
+      <div class="veil-sub">班级管理看板使用指南 · 离线可用</div>
+      <div class="veil-bar" aria-hidden="true"><i></i></div>
+      <div class="veil-word">正在打开教程…</div>
+    </div>
+  </div>
+  <header class="site-header">
+    <a class="brand" href="../" aria-label="班级管理看板 首页">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M6 10c4-1 7 0 10 2 3-2 6-3 10-2v12c-4-1-7 0-10 2-3-2-6-3-10-2V10Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M16 12v12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="6.5" r="2" fill="#e7c987"/></svg></span>
+      <span class="brand-text">班级管理看板<small>CLASS BOARD · WIKI</small></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="展开导航"><span></span><span></span><span></span></button>
+    <nav class="site-nav" id="siteNav" aria-label="主导航">
+      <a href="../">官网首页</a>
+      <a href="../#pages">页面一览</a>
+      <a href="../#features">功能</a>
+      <a href="../#themes">主题</a>
+      <a href="index.html" class="is-current" aria-current="page">Wiki 教程</a>
+      <a href="../app/">在线体验</a>
+      <a class="nav-github" href="https://github.com/TYDS2013/class" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main id="main" class="wiki-main">
+    <div class="container">
+      <nav class="wiki-breadcrumb" aria-label="面包屑导航"><a href="../">官网首页</a><span>/</span><a href="index.html">Wiki 教程</a><span>/</span><span>学生数据</span></nav>
+      <div class="wiki-layout">
+        <div class="wiki-side-wrap">
+          <button class="wiki-side-toggle" id="wikiSideToggle" type="button" aria-expanded="false" aria-controls="wikiSidebar">教程分类 <span>展开分类 ▾</span></button>
+          <aside class="wiki-sidebar" id="wikiSidebar" aria-label="教程分类"><a class="side-home" href="index.html"><i>W</i> Wiki 总览</a><div class="side-title">开始使用</div><div class="side-group"><a class="side-link" href="getting-started.html">快速开始与离线启动</a></div><div class="side-title">看板功能</div><div class="side-group"><a class="side-link" href="home.html">首页与课程表</a><a class="side-link" href="attendance.html">点名面板与座位图</a><a class="side-link" href="points.html">积分考核</a><a class="side-link" href="morning.html">早读管理</a><a class="side-link" href="lottery.html">抽奖</a><a class="side-link" href="dbmeter.html">分贝仪</a><a class="side-link is-current" href="students.html" aria-current="page">学生数据</a></div><div class="side-title">数据与主题</div><div class="side-group"><a class="side-link" href="settings-theme.html">设置与主题外观</a><a class="side-link" href="data-backup.html">数据管理、导入导出与备份</a></div><div class="side-title">帮助</div><div class="side-group"><a class="side-link" href="faq.html">常见问题</a></div><div class="side-foot"><a class="primary" href="../app/">在线体验看板 ↗</a><a href="../">返回官网首页</a></div></aside>
+        </div>
+        <article class="wiki-article" id="wikiContent">
+          <div class="wiki-kicker">看板功能 · 学生数据</div>
+          <h1>学生数据</h1>
+          <p class="wiki-lead">学生数据是全班名单与座位的管理中心：搜索、添加、编辑、删除、安排或移出座位，查看积分，也可以从表格批量导入。</p>
+          <div class="wiki-meta"><span>班级管理看板 V2.1</span><span>最近更新：2026-12-27</span><span>适用于：官网 / Wiki / 本地看板</span></div>
+          
+<h2>学生数据管理</h2>
+<p>点击顶部“学生数据”，右侧“学生数据管理”卡片显示全班名单。可以按姓名或编号搜索学生，查看每名学生的座位、性别与积分。</p>
+<h2>添加与编辑学生</h2>
+<ol>
+<li>点击“添加学生”，填写姓名、性别，并选择座位（也可以暂不安排）。</li>
+<li>点击已有学生的编辑按钮，可修改姓名、性别、座位或调整顺序。</li>
+<li>需要移除时使用删除；只想取消座位可使用“移出座位”，学生名单仍会保留。</li>
+</ol>
+<h2>导入学生名单</h2>
+<p>在“导入表格”中选择名单文件。看板支持 <code>.xlsx</code> / <code>.xlsm</code>（第一个工作表）与 <code>.csv</code> / <code>.tsv</code> / <code>.txt</code>（UTF-8 / GBK），按模板包含姓名、性别等列；导入前会先展示预览，重复姓名会自动跳过，确认后再写入。</p>
+<h3>示例模板</h3>
+<p>导入弹窗中提供示例表格与可下载模板，建议先下载模板照着填写。若名单包含座位，请使用“座位表”模板；仅名单则使用“学生名单”模板。</p>
+<h2>查看积分与排名</h2>
+<p>学生详情中可查看当前积分与座位；班级积分排名与积分表用于查看全班总览。积分加减请到 <a href="points.html">积分考核</a> 操作。</p>
+<h2>数据保存</h2>
+<p>所有修改保存在本地看板的浏览器数据目录中。换设备前，请到 <a href="data-backup.html">数据管理</a> 导出完整 JSON 备份，或复制整个看板文件夹到不被冻结的磁盘。</p>
+
+          <nav class="wiki-article-nav" aria-label="文章导航"><a href="dbmeter.html"><span>上一篇</span>← 分贝仪</a><a class="next" href="settings-theme.html"><span>下一篇</span>设置与主题外观 →</a></nav>
+        </article>
+        <aside class="wiki-toc" aria-label="本页目录">
+          <div class="toc-card">
+            <div class="toc-head">本页目录</div>
+            <nav id="tocNav" class="toc-nav" aria-label="本页章节"></nav>
+            <div class="toc-actions"><a href="../app/">在线体验看板 ↗</a><a href="index.html">Wiki 总览</a><a href="#">回到顶部 ↑</a></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M6 10c4-1 7 0 10 2 3-2 6-3 10-2v12c-4-1-7 0-10 2-3-2-6-3-10-2V10Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M16 12v12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="6.5" r="2" fill="#e7c987"/></svg></span>
+      <div><strong>班级管理看板</strong><span>把课堂的琐碎，留在讲台这一块屏上。</span></div>
+    </div>
+    <nav class="footer-nav" aria-label="页脚导航">
+      <a href="../#why">为什么</a><a href="../#features">功能</a><a href="../#pages">页面一览</a><a href="../#offline">离线</a><a href="../#transfer">导入导出</a><a href="../#themes">主题</a><a href="index.html">Wiki 教程</a><a href="../app/">在线体验</a><a href="https://github.com/TYDS2013/class" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </nav>
+    <div class="footer-copy"><span>© 2026 TYDS2013 · 班级管理看板 V2.1</span><span>本地离线 · 为课堂而生</span></div>
+  </div>
+</footer>
+</body>
+</html>

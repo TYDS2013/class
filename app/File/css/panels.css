@@ -1,0 +1,355 @@
+/* ============================================================
+ *  File/css/panels.css —— 点名 / 积分 / 早读 / 分贝仪 / 学生数据 面板布局
+ *  来源：原 File/style.css 第 184-533 行
+ *  ⚠ 本文件按 index.html 中的顺序加载，顺序不可随意调整
+ * ============================================================ */
+/* ============================================================
+ *  点名面板
+ * ============================================================ */
+#attendancePanel { display: block; overflow: hidden; }
+#attendancePanel .attendance-layout {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    grid-template-rows: 1fr;
+    gap: 8px;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+}
+#attendancePanel .attendance-left,
+#attendancePanel .attendance-right {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+    height: 100%;
+}
+#attendancePanel .attendance-left > .card,
+#attendancePanel .attendance-right > .card {
+    flex: 1;
+    min-height: 0;
+}
+
+/* ============================================================
+ *  积分面板
+ * ============================================================ */
+#pointsPanel { display: block; overflow: hidden; }
+.points-layout {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 8px;
+    height: 100%;
+    overflow: hidden;
+}
+.points-left {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+    height: 100%;
+}
+.points-left > .card { flex: 1; min-height: 0; }
+
+.points-right {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 0;
+    overflow-y: auto;
+}
+.points-right > .card { flex-shrink: 0; }
+
+/* ============================================================
+ *  早读面板 —— ⭐ 修复：右侧不整体滚动，标记列表内部滚动
+ * ============================================================ */
+#morningPanel { display: block; overflow: hidden; }
+.morning-layout {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 8px;
+    height: 100%;
+    overflow: hidden;
+}
+.morning-left {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+    height: 100%;
+}
+.morning-left > .card { flex: 1; min-height: 0; }
+
+/* ⭐ 右栏：整体不滚动，卡片内部各自滚动 */
+.morning-right {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 0;
+    height: 100%;
+    overflow: hidden;
+}
+.morning-right > .card { flex-shrink: 0; }
+
+/* ⭐ 第二个卡片（已标记学生）占满剩余高度，底部按钮固定可见 */
+.morning-right > .card:nth-child(2) {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* ⭐ 标记列表：内部滚动 */
+.morning-marked-list {
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: none;
+    overflow-y: auto;
+    margin-bottom: 8px;
+}
+
+/* ⭐ 操作区固定在卡片底部，永不被挤走 */
+.morning-actions {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-top: 8px;
+    border-top: 1px solid var(--surface-3);
+}
+
+/* ============================================================
+ *  分贝仪面板
+ * ============================================================ */
+#dbmeterPanel { display: block; overflow: hidden; }
+.dbmeter-layout {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 8px;
+    height: 100%;
+    overflow: hidden;
+}
+.dbmeter-left, .dbmeter-right {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+}
+.dbmeter-left > .card, .dbmeter-right > .card { flex: 1; min-height: 0; }
+
+.db-gauge-wrap {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    min-height: 0;
+}
+.db-gauge {
+    width: 100%;
+    max-width: 420px;
+    height: auto;
+    filter: drop-shadow(0 4px 12px rgba(0,0,0,0.06));
+}
+#dbValueText { transition: none; }
+
+.db-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    padding: 10px 0;
+    border-top: 1px solid var(--surface-3);
+    flex-shrink: 0;
+}
+.db-threshold-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--text-2);
+    font-weight: 500;
+}
+.db-threshold-label input {
+    width: 60px;
+    padding: 4px 8px;
+    border: 1px solid var(--border-strong);
+    border-radius: 6px;
+    font-size: 13px;
+    outline: none;
+    text-align: center;
+}
+.db-hint {
+    font-size: 11px;
+    color: var(--text-3);
+    padding-top: 6px;
+    border-top: 1px dashed var(--surface-3);
+    flex-shrink: 0;
+}
+.db-warning-list {
+    flex: 1;
+    overflow-y: auto;
+    min-height: 0;
+    font-size: 13px;
+}
+
+/* 分贝时间段卡片 */
+.db-session-card {
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid var(--surface-3);
+    margin-bottom: 8px;
+    background: var(--surface);
+    transition: transform 0.15s ease, opacity 0.15s ease;
+}
+.db-session-card:hover {
+    border-color: var(--accent);
+    box-shadow: 0 2px 8px rgba(var(--accent-rgb), 0.1);
+}
+.db-session-card.active {
+    border-color: var(--success);
+    background: var(--success-wash);
+}
+.db-session-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+}
+.db-session-badge {
+    font-size: 11px;
+    padding: 1px 8px;
+    border-radius: 10px;
+    background: var(--surface-3);
+    color: var(--text-2);
+    font-weight: 500;
+}
+.db-session-card.active .db-session-badge {
+    background: var(--success-soft-2);
+    color: var(--success-text);
+}
+.db-session-count { font-size: 12px; color: var(--accent); font-weight: 600; }
+.db-session-time {
+    font-size: 12px;
+    color: var(--text);
+    margin-bottom: 4px;
+    font-family: ui-monospace, monospace;
+}
+.db-session-stats { font-size: 11px; color: var(--text-3); }
+.db-session-arrow {
+    font-size: 11px;
+    color: var(--accent);
+    margin-top: 6px;
+    text-align: right;
+}
+
+/* 分贝超标行 */
+.db-warn-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 10px;
+    border-bottom: 1px solid var(--surface-3);
+    align-items: center;
+}
+.db-warn-row:hover { background: var(--surface-2); }
+.db-warn-time { color: var(--text-3); font-size: 12px; }
+.db-warn-db {
+    padding: 1px 10px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 600;
+}
+.db-warn-db.mid { background: var(--warn-soft); color: var(--warn-text); }
+.db-warn-db.high { background: var(--danger-soft); color: var(--danger-text); }
+.db-warn-db.critical { background: var(--danger); color: var(--on-solid); }
+
+/* ============================================================
+ *  学生数据面板
+ * ============================================================ */
+#studentsPanel {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+#studentsPanel > .card {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+#studentsPanel > .card > .card-title {
+    flex: 0 0 auto;
+    position: relative;
+    z-index: 10;
+    background: var(--surface);
+    margin-bottom: 12px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--surface-3);
+    flex-wrap: wrap;
+}
+
+.student-search-input {
+    flex: 0 1 220px;
+    min-width: 120px;
+    padding: 6px 12px;
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    font-size: 13px;
+    outline: none;
+    background: var(--surface-2);
+    font-family: inherit;
+    transition: transform 0.15s ease, opacity 0.15s ease;
+}
+.student-search-input:focus {
+    background: var(--surface);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px rgba(var(--accent-rgb), 0.1);
+}
+.student-search-input::placeholder { color: var(--text-4); }
+
+#studentsPanel .student-table {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    display: block;
+    position: static;
+}
+
+#studentsPanel .student-table-header {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1.2fr 1fr 2fr;
+    gap: 8px;
+    padding: 10px 12px;
+    align-items: center;
+    background: var(--surface-2);
+    border-radius: 8px;
+    font-weight: 600;
+    color: var(--text-2);
+    font-size: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    margin: 0;
+}
+
+#studentsPanel .student-table-row {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1.2fr 1fr 2fr;
+    gap: 8px;
+    padding: 10px 12px;
+    align-items: center;
+    border-bottom: 1px solid var(--surface-3);
+    transition: transform 0.15s ease, opacity 0.15s ease;
+}
+#studentsPanel .student-table-row:hover { background: var(--surface-2); }
+#studentsPanel .student-table-row .cell-actions { display: flex; gap: 4px; flex-wrap: wrap; }
+#studentsPanel .student-table-row .cell-gender {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    position: relative;
+}
+#studentsPanel .student-table-row .cell-gender .gender-dot { position: static; }
+#studentsPanel .student-table-row .cell-points { color: var(--accent); font-weight: 600; }
+#studentsPanel .student-table-row .cell-seat { color: var(--text-3); font-size: 12px; }

@@ -1,0 +1,331 @@
+/* ============================================================
+ *  File/css/seats.css —— 教室 / 座位网格 / 座位状态 / 性别点 / 侧座 / 放大 / 旧版早读气泡
+ *  来源：原 File/style.css 第 665-971 行
+ *  ⚠ 本文件按 index.html 中的顺序加载，顺序不可随意调整
+ * ============================================================ */
+/* ============================================================
+ *  教室 / 座位
+ * ============================================================ */
+.classroom {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 4px;
+    overflow: hidden;
+    position: relative;   /* ⭐ 放大按钮定位基准 */
+}
+.teacher-desk-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 4px 0 8px;
+    flex-shrink: 0;
+}
+.teacher-desk {
+    flex: 0 1 42%;
+    max-width: 360px;
+    min-width: 100px;
+    padding: 6px 10px;
+    background: linear-gradient(135deg, var(--brand-grad-start) 0%, var(--brand-grad-end) 100%);
+    color: var(--on-accent);
+    text-align: center;
+    font-weight: 600;
+    font-size: clamp(11px, 1.5vh, 15px);
+    letter-spacing: 8px;
+    text-indent: 8px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(var(--accent-rgb), 0.24);
+    flex-shrink: 0;
+}
+.desk-side { display: flex; gap: 4px; flex-wrap: nowrap; flex-shrink: 0; }
+.desk-side-left { justify-content: flex-end; }
+.desk-side-right { justify-content: flex-start; }
+
+.seat-grid {
+    flex: 1;
+    display: grid;
+    gap: clamp(2px, 0.6vh, 8px);
+    min-height: 0;
+    grid-auto-rows: 1fr;
+}
+
+/* ⭐ 座位：初始不带任何动画，动画只由 .seat-anim 触发 */
+.seat-item {
+    background: var(--surface-2);
+    border-radius: 6px;
+    padding: 2px;
+    min-height: 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.15s ease, opacity 0.15s ease;
+    border: 2px solid transparent;
+    position: relative;
+    user-select: none;
+    overflow: hidden;
+    font-size: clamp(9px, 1.4vh, 14px);
+}
+.seat-item:hover {
+    background: var(--surface-hover);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    z-index: 1;
+}
+.seat-item .name {
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.2;
+    max-width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding: 0 2px;
+}
+.seat-item .score { font-size: 0.72em; color: var(--text-3); margin-top: 1px; }
+
+/* ⭐ 固定学生编号徽标：座位卡片右上角（仅设置开启时由 JS 输出） */
+.seat-item > .student-id-badge {
+    position: absolute;
+    top: 2px;
+    right: 3px;
+    height: 14px;
+    padding: 0 4px;
+    margin-left: 0;
+    border-radius: 7px;
+    font-size: 9px;
+    line-height: 1;
+    opacity: 0.9;
+    pointer-events: none;
+}
+
+.seat-item.arrived {
+    background: var(--success-soft);
+    border-color: var(--success);
+    box-shadow: 0 0 0 2px rgba(var(--success-rgb),0.18);
+}
+.seat-item.arrived .name { color: var(--success-text-strong); }
+
+.seat-item.selected-multi {
+    background: var(--warn-soft);
+    border-color: var(--warn);
+    box-shadow: 0 0 0 2px rgba(var(--warn-rgb),0.2);
+}
+
+.seat-item.morning-praise {
+    background: var(--success-soft);
+    border-color: var(--success);
+    box-shadow: 0 0 0 2px rgba(var(--success-rgb),0.2);
+}
+.seat-item.morning-praise .name { color: var(--success-text-strong); }
+
+.seat-item.morning-criticize {
+    background: var(--danger-soft);
+    border-color: var(--danger);
+    box-shadow: 0 0 0 2px rgba(var(--danger-rgb),0.2);
+}
+.seat-item.morning-criticize .name { color: var(--danger-text); }
+
+.seat-item.empty {
+    background: var(--surface-tint);
+    border: 2px dashed var(--border-strong);
+    opacity: 0.6;
+}
+.seat-item.empty .name { color: var(--text-4); font-weight: 400; font-size: 0.85em; }
+.seat-item.empty .score { display: none; }
+.seat-item.empty:hover { background: var(--bg); opacity: 0.8; }
+
+/* ⭐ 只有状态「刚变化」的座位才播放一次脉冲，由 JS 加 .seat-anim */
+@keyframes seatPulse {
+    0%   { transform: scale(1); }
+    50%  { transform: scale(1.06); }
+    100% { transform: scale(1); }
+}
+.seat-item.seat-anim {
+    animation: seatPulse 0.28s ease-out;
+}
+
+/* 早读面板允许弹框溢出 */
+#classroomMorning .seat-item { overflow: visible; }
+
+/* 性别圆点 */
+.gender-dot {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+}
+.gender-dot.male { background: var(--accent); }
+.gender-dot.female { background: var(--pink); }
+
+/* 侧座 */
+.side-seat { min-width: 44px; padding: 2px 4px; }
+.side-seat .gender-dot { top: 2px; left: 2px; width: 6px; height: 6px; }
+.side-seat .name { font-size: 0.9em; }
+.side-seat .score { font-size: 0.68em; }
+
+.seat-index {
+    position: absolute;
+    bottom: 1px;
+    right: 3px;
+    font-size: 8px;
+    color: var(--text-5);
+    pointer-events: none;
+}
+
+.aisle-cell {
+    background: repeating-linear-gradient(
+        45deg,
+        var(--stripe), var(--stripe) 3px,
+        var(--surface-2) 3px, var(--surface-2) 6px
+    );
+    border-radius: 3px;
+    position: relative;
+}
+
+.seat-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px solid var(--surface-3);
+    flex-shrink: 0;
+}
+.seat-toolbar .hint {
+    font-size: 12px;
+    color: var(--text-3);
+    margin-left: auto;
+}
+
+/* ============================================================
+ *  ⭐ 座位表放大按钮
+ * ============================================================ */
+.seat-zoom-btn {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 80;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.72);
+    background: var(--accent);
+    color: var(--on-accent);
+    font-size: 22px;
+    line-height: 1;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(var(--accent-rgb),0.46), inset 0 1px 0 rgba(255,255,255,0.28);
+    transition: transform 0.15s ease, opacity 0.15s ease;
+}
+.seat-zoom-btn.is-visible { display: inline-flex; }
+.seat-zoom-btn:hover { background: var(--accent-hover); }
+.seat-zoom-btn:active { transform: scale(0.92); }
+
+/* ⭐ 放大态：座位卡片铺满全屏 */
+html.seat-fullscreen-open,
+html.seat-fullscreen-open body { overflow: hidden; }
+.card.seat-fullscreen {
+    position: fixed;
+    inset: 0;
+    z-index: 9000;
+    border-radius: 0;
+    padding: 16px;
+    background: var(--surface);
+    box-shadow: none;
+}
+.card.seat-fullscreen .classroom {
+    padding: 8px;
+}
+.card.seat-fullscreen .seat-item {
+    font-size: clamp(14px, 2.2vh, 26px);
+    border-radius: 10px;
+}
+.card.seat-fullscreen .teacher-desk {
+    font-size: clamp(14px, 2vh, 20px);
+    padding: 10px 16px;
+}
+html.seat-fullscreen-open .seat-zoom-btn.is-visible {
+    background: var(--danger);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.78);
+    box-shadow: 0 6px 18px rgba(var(--danger-rgb),0.5), inset 0 1px 0 rgba(255,255,255,0.28);
+}
+html.seat-fullscreen-open .seat-zoom-btn.is-visible:hover { background: var(--danger-hover); }
+
+/* ============================================================
+ *  早读弹框（旧内联样式，保留兼容，实际用 fixed 版）
+ * ============================================================ */
+.morning-popover {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: row;
+    gap: 6px;
+    background: var(--surface);
+    border-radius: 10px;
+    padding: 6px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18),
+                0 0 0 1px rgba(0, 0, 0, 0.06);
+    z-index: 500;
+    white-space: nowrap;
+    animation: popIn 0.15s ease;
+    pointer-events: auto;
+}
+.morning-popover.below { top: calc(100% + 6px); }
+.morning-popover.above { bottom: calc(100% + 6px); }
+.morning-popover::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%) rotate(45deg);
+    width: 10px;
+    height: 10px;
+    background: var(--surface);
+    box-shadow: -1px -1px 1px rgba(0, 0, 0, 0.04);
+}
+.morning-popover.below::before { top: -5px; }
+.morning-popover.above::before {
+    bottom: -5px;
+    box-shadow: 1px 1px 1px rgba(0, 0, 0, 0.04);
+}
+
+.morning-popover-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 6px 14px;
+    border: none;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.15s ease, opacity 0.15s ease;
+    font-family: inherit;
+    white-space: nowrap;
+}
+.morning-popover-btn.praise { background: var(--success-soft); color: var(--success-text); }
+.morning-popover-btn.praise:hover { background: var(--success); color: var(--on-solid); }
+.morning-popover-btn.criticize { background: var(--danger-soft); color: var(--danger-text); }
+.morning-popover-btn.criticize:hover { background: var(--danger); color: var(--on-solid); }
+.morning-popover-btn.clear { background: var(--surface-3); color: var(--text-2); }
+.morning-popover-btn.clear:hover { background: var(--surface-strong); }
+
+@keyframes popIn {
+    from { opacity: 0; transform: translateX(-50%) scale(0.9); }
+    to { opacity: 1; transform: translateX(-50%) scale(1); }
+}

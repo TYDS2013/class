@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="no-js">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>班级管理看板｜离线可用的希沃课堂管理看板</title>
+  <meta name="description" content="班级管理看板 V2.1：为希沃白板与日常教室打造的本地离线看板。点名、积分、早读、抽奖、分贝仪、课程表与座位管理一屏搞定，支持 Excel/CSV/JSON 导入导出与三套主题切换。" />
+  <meta name="keywords" content="班级管理看板,希沃白板,离线看板,课堂管理,座位表,点名,积分,导入导出,主题切换" />
+  <meta name="theme-color" content="#3156b0" />
+  <link rel="canonical" href="https://cjyj.top/class/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="班级管理看板" />
+  <meta property="og:title" content="班级管理看板｜把课堂的琐碎，交给一块更懂老师的看板" />
+  <meta property="og:description" content="离线可用 · 希沃大屏适配 · 数据本地可迁移 · 三套主题与单色主题自由切换。" />
+  <meta property="og:url" content="https://cjyj.top/class/" />
+  <meta property="og:locale" content="zh_CN" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script>document.documentElement.classList.remove('no-js'); document.documentElement.classList.add('js');</script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "班级管理看板",
+    "softwareVersion": "V2.1",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Windows",
+    "url": "https://cjyj.top/class/",
+    "description": "为希沃白板与日常教室打造的本地离线班级管理看板，集成点名、积分、早读、抽奖、分贝仪、课程表与座位管理。",
+    "author": { "@type": "Person", "name": "TYDS2013" }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+
+  <header class="site-header" id="top">
+    <a class="brand" href="#top" aria-label="班级管理看板 首页">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32"><path d="M6 10c4-1 7 0 10 2 3-2 6-3 10-2v12c-4-1-7 0-10 2-3-2-6-3-10-2V10Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M16 12v12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="6.5" r="2" fill="#e0a84a"/></svg>
+      </span>
+      <span class="brand-text">班级管理看板<small>CLASS BOARD</small></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="展开导航"><span></span><span></span><span></span></button>
+    <nav class="site-nav" id="siteNav" aria-label="主导航">
+      <a href="#why">为什么</a>
+      <a href="#features">功能</a>
+      <a href="#offline">离线</a>
+      <a href="#transfer">导入导出</a>
+      <a href="#themes">主题</a>
+      <a href="#start">上手</a>
+      <a href="#faq">问答</a>
+      <a class="nav-github" href="https://github.com/TYDS2013/class" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-grid-pattern" aria-hidden="true"></div>
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <div class="eyebrow" data-reveal><span class="pulse-dot"></span> V2.1 · 为真实教室而生</div>
+          <h1 id="heroTitle" data-reveal style="--reveal-delay:80ms">把课堂的琐碎，<br/>交给一块<span class="title-accent">更懂老师</span>的看板。</h1>
+          <p class="hero-lead" data-reveal style="--reveal-delay:160ms">点名、积分、早读、抽奖、分贝、课程表和座位管理，不再散落在不同的工具里。一块本地看板，打开就能用，断网也在线。</p>
+          <div class="hero-actions" data-reveal style="--reveal-delay:240ms">
+            <a class="btn btn-primary" href="#features">看看它能做什么 <span aria-hidden="true">↓</span></a>
+            <a class="btn btn-ghost" href="#themes">实时切换主题 <span aria-hidden="true">↗</span></a>
+          </div>
+          <ul class="hero-facts" data-reveal style="--reveal-delay:320ms" aria-label="核心优势">
+            <li><strong>0</strong><span>外部 CDN 依赖</span></li>
+            <li><strong>100%</strong><span>本地运行</span></li>
+            <li><strong>3+1</strong><span>套主题气质</span></li>
+            <li><strong>8</strong><span>大功能面板</span></li>
+          </ul>
+        </div>
+
+        <div class="hero-visual" data-reveal="scale" style="--reveal-delay:260ms">
+          <div class="board-float board-float-a" aria-hidden="true">离线可用</div>
+          <div class="board-float board-float-b" aria-hidden="true">数据在本地</div>
+          <div class="board-float board-float-c" aria-hidden="true">适配希沃大屏</div>
+          <div class="board hero-board" id="heroBoard" data-parallax="0.035">
+            <div class="board-top">
+              <div class="board-brand"><span class="board-dot"></span> 班级管理看板</div>
+              <div class="board-clock">08:20 <small>周三</small></div>
+              <div class="board-pill">原版主题</div>
+            </div>
+            <div class="board-body">
+              <div class="board-main">
+                <div class="board-subhead"><span>座位图</span><span class="board-muted">点击座位 · 快速点名</span></div>
+                <div class="mini-desk">讲 台</div>
+                <div class="mini-seats" id="heroSeatGrid" aria-label="模拟座位图"></div>
+                <div class="board-caption"><span>到班 21</span><span>请假 1</span><span>未到 2</span></div>
+              </div>
+              <aside class="board-side">
+                <div class="side-card">
+                  <div class="side-title">今日积分榜</div>
+                  <ol class="side-rank">
+                    <li><span class="medal gold">1</span> 小禾 <b>+12</b></li>
+                    <li><span class="medal silver">2</span> 小满 <b>+9</b></li>
+                    <li><span class="medal bronze">3</span> 小川 <b>+8</b></li>
+                  </ol>
+                </div>
+                <div class="side-card">
+                  <div class="side-title">早读标签</div>
+                  <div class="side-tags"><span class="mini-tag good">朗读优秀 +2</span><span class="mini-tag soft">专注倾听</span></div>
+                </div>
+                <div class="side-card side-lesson">
+                  <div class="side-title">今天这节</div>
+                  <div class="lesson-time">08:20 — 09:00</div>
+                  <div class="lesson-name">语文 · 第三单元</div>
+                  <div class="lesson-progress"><i></i></div>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </div>
+      <a class="scroll-cue" href="#why" aria-label="向下滚动"><span class="mouse"><i></i></span><span>向下滚动，看看教室里的变化</span></a>
+    </section>
+
+    <!-- ============ 对比 ============ -->
+    <section class="section section-compare" id="why">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div class="eyebrow">同一间教室，不同的从容</div>
+          <h2>为什么教室里，<br/>需要一块更懂老师的看板？</h2>
+          <p>不是把更多功能堆在一起，而是把每天都会用到的环节，放到同一块屏幕上。</p>
+        </div>
+        <div class="compare-wrap">
+          <article class="compare-col compare-before" data-reveal="left">
+            <div class="compare-label"><span class="compare-icon cross">✕</span> 以前的课堂</div>
+            <ul class="compare-list">
+              <li><strong>记分靠纸笔</strong><span>名单、积分、早读标记分散在不同本子和表格里，统计时还要重新翻。</span></li>
+              <li><strong>工具太分散</strong><span>点名一个软件、抽奖一个网页、分贝仪又一个应用，换来换去打断上课节奏。</span></li>
+              <li><strong>断网就停摆</strong><span>在线工具一断网就打不开，教室网络不稳时，课堂也跟着卡住。</span></li>
+              <li><strong>数据带不走</strong><span>换个教室、换台设备，记录还在原来的浏览器里，迁移成本很高。</span></li>
+              <li><strong>大屏看不清楚</strong><span>普通网页按钮小、留白少，站在讲台旁点击，后排同学也看不清。</span></li>
+            </ul>
+          </article>
+          <div class="compare-arrow" aria-hidden="true"><span>变成</span><i>→</i></div>
+          <article class="compare-col compare-after" data-reveal="right">
+            <div class="compare-label"><span class="compare-icon check">✓</span> 现在，一块看板就够</div>
+            <ul class="compare-list">
+              <li><strong>一屏统管</strong><span>点名、积分、早读、抽奖、分贝、课程表、日程、学生数据与座位，一个入口全部找到。</span></li>
+              <li><strong>为希沃大屏优化</strong><span>大按钮、清晰层级、触屏反馈和可放大的座位图，站在讲台也能一眼看清。</span></li>
+              <li><strong>离线照常运行</strong><span>页面、图标、主题样式全部本地加载，不依赖网络和任何外部 CDN。</span></li>
+              <li><strong>数据可以带着走</strong><span>整班数据一键导出 JSON；学生名单、座位表、课程表都能从表格导入。</span></li>
+              <li><strong>气质随课堂而变</strong><span>原版、水墨、液态玻璃三套样式，加上单色主题，一键切换整站色彩。</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 功能 ============ -->
+    <section class="section section-features" id="features">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div class="eyebrow">全场景功能</div>
+          <h2>一块看板，<br/>照看一整天的课堂节奏。</h2>
+          <p>从晨读到放学，常用环节都在这里。下面这些画面是界面示意，真正的看板在教室里等你打开。</p>
+        </div>
+
+        <div class="feature-row" data-reveal>
+          <div class="feature-copy">
+            <span class="feature-num">01</span>
+            <h3>点名与座位，一眼看清谁到了。</h3>
+            <p>座位图就是点名表。点击学生座位切换到班与离班状态，空座位直接补录学生；需要面向全班时，一键把座位表放大到整页，右下角随时放大或收起。</p>
+            <ul class="tick-list">
+              <li>到班 / 离班状态着色，进度即时汇总</li>
+              <li>座位图整页放大，全班情况一屏展示</li>
+              <li>历史点名自动归档，可回看与导出</li>
+            </ul>
+          </div>
+          <div class="feature-demo demo-attendance" data-reveal="right">
+            <div class="demo-toolbar"><span>点名面板</span><span class="demo-chip green">到班 23 / 24</span></div>
+            <div class="demo-desk">讲台</div>
+            <div class="demo-seat-grid" id="attendanceDemo" aria-hidden="true"></div>
+            <div class="demo-footer"><span class="legend-dot on"></span>到班 <span class="legend-dot off"></span>未到 <span class="demo-hint">点击座位切换状态</span></div>
+          </div>
+        </div>
+
+        <div class="feature-row reverse" data-reveal>
+          <div class="feature-copy">
+            <span class="feature-num">02</span>
+            <h3>积分与早读，让每次鼓励都有迹可循。</h3>
+            <p>加分、扣分只需轻点标签或手动调整；积分榜领奖台把前三名放到最显眼的位置。早读时表扬与批评标签各保留一个，标记更专注，不打断朗读。</p>
+            <ul class="tick-list">
+              <li>积分标签、手动加减分、积分明细表</li>
+              <li>领奖台与排名列表，进步被全班看见</li>
+              <li>早读表扬 / 批评唯一标签，记录更清晰</li>
+            </ul>
+          </div>
+          <div class="feature-demo demo-points" data-reveal="left">
+            <div class="demo-toolbar"><span>积分考核</span><span class="demo-chip">今日 +18</span></div>
+            <div class="demo-podium">
+              <div class="podium-person second"><div class="podium-name">小满</div><div class="podium-block silver"><span>2</span></div><div class="podium-score">9 分</div></div>
+              <div class="podium-person first"><div class="podium-name">小禾</div><div class="podium-block gold"><span>1</span></div><div class="podium-score">12 分</div></div>
+              <div class="podium-person third"><div class="podium-name">小川</div><div class="podium-block bronze"><span>3</span></div><div class="podium-score">8 分</div></div>
+            </div>
+            <div class="demo-tags"><span class="demo-tag add">课堂表现 +2</span><span class="demo-tag add">作业完成 +3</span><span class="demo-tag sub">迟到 -2</span><span class="demo-tag plain">手动 +1</span></div>
+          </div>
+        </div>
+
+        <div class="feature-row" data-reveal>
+          <div class="feature-copy">
+            <span class="feature-num">03</span>
+            <h3>从课程表到抽奖，课堂节奏不冷场。</h3>
+            <p>首页课程表高亮当前课与下节课；班级日程支持多选学生并按时排序；抽奖机随机点名，分贝仪监测教室音量并归档。每一个小环节，都有趁手的工具。</p>
+            <ul class="tick-list">
+              <li>课程表自动识别星期与节次，支持表格导入</li>
+              <li>抽奖结果自动归档，中奖名单一目了然</li>
+              <li>分贝仪实时监测、阈值提醒与时间段记录</li>
+            </ul>
+          </div>
+          <div class="feature-demo demo-class" data-reveal="right">
+            <div class="demo-toolbar"><span>课程表 · 周三</span><span class="demo-chip green">正在上课</span></div>
+            <div class="demo-timetable">
+              <div class="tt-row"><span>08:20</span><b class="now">语文</b><i>数学</i><i>英语</i><i>科学</i></div>
+              <div class="tt-row"><span>09:10</span><i>数学</i><i>语文</i><i>体育</i><i>音乐</i></div>
+              <div class="tt-row"><span>10:00</span><i>英语</i><i>科学</i><i>语文</i><i>美术</i></div>
+              <div class="tt-row"><span>10:50</span><i>体育</i><i>英语</i><i>数学</i><i>班会</i></div>
+            </div>
+            <div class="demo-wave" aria-hidden="true"><span></span><span></span><span></span><i>🔔 分贝提醒：保持安静</i></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 离线/冰点 ============ -->
+    <section class="section section-offline" id="offline">
+      <div class="container offline-layout">
+        <div class="offline-copy">
+          <div class="eyebrow light" data-reveal>为教室现场而生</div>
+          <h2 data-reveal style="--reveal-delay:80ms">断网、还原、<br/>换教室，都不慌。</h2>
+          <p class="offline-lead" data-reveal style="--reveal-delay:140ms">教室里的网络、设备和数据规则，往往比课堂本身更难掌控。班级管理看板把能提前准备的，都放到了本地。</p>
+          <div class="offline-points">
+            <article class="offline-point" data-reveal style="--reveal-delay:180ms">
+              <div class="offline-icon" aria-hidden="true">⌁</div>
+              <div><h3>离线也能完整打开</h3><p>界面样式、SVG 图标、主题预览与全部功能脚本都在本地，没有网络也能正常授课。</p></div>
+            </article>
+            <article class="offline-point" data-reveal style="--reveal-delay:240ms">
+              <div class="offline-icon" aria-hidden="true">❄</div>
+              <div><h3>适配冰点还原场景</h3><p>启动器把浏览器数据放在看板同目录的 <code>EdgeData</code> 中，可将整个文件夹放到还原保护之外的磁盘；再配合导出备份，多一重安心。</p></div>
+            </article>
+            <article class="offline-point" data-reveal style="--reveal-delay:300ms">
+              <div class="offline-icon" aria-hidden="true">⇄</div>
+              <div><h3>换设备，数据跟着走</h3><p>用完整 JSON 备份恢复全部数据与设置；名单、座位表、课程表也可导出为 CSV，迁移不再靠手抄。</p></div>
+            </article>
+          </div>
+        </div>
+        <div class="offline-visual" data-reveal="scale" style="--reveal-delay:180ms">
+          <div class="offline-card">
+            <div class="offline-card-top"><span class="offline-signal"></span> 本地运行中</div>
+            <div class="offline-ring" aria-hidden="true"><span>8<small>个面板</small></span></div>
+            <div class="offline-checks">
+              <div><span>✓</span> 页面加载 <b>0</b> 个外部请求</div>
+              <div><span>✓</span> 数据目录 <b>EdgeData</b> 可随程序带走</div>
+              <div><span>✓</span> 管理员密码保护导入与重置</div>
+            </div>
+            <div class="offline-card-foot">断网也从容 · 数据握在自己手里</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 导入导出专题 ============ -->
+    <section class="section section-transfer" id="transfer">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div class="eyebrow">数据迁移 · 表格导入导出</div>
+          <h2>从一张表格，<br/>到一块看板。</h2>
+          <p>开学拿到的新名单、临时的座位安排、教务处发的课程表——不用逐个手输，按模板整理好，导入预览后确认即可。</p>
+        </div>
+        <div class="transfer-grid">
+          <div class="transfer-steps">
+            <div class="transfer-step" data-reveal="left">
+              <span class="step-index">01</span>
+              <div><h3>下载模板，照着填</h3><p>名单、座位表、课程表都提供示例说明与可下载模板；示例表格直接展示在导入卡片里，填写前就有参照。</p><div class="format-pills"><span>Excel .xlsx</span><span>Excel .xlsm</span><span>CSV</span><span>TSV</span><span>TXT</span><span>JSON</span></div></div>
+            </div>
+            <div class="transfer-step" data-reveal="left" style="--reveal-delay:90ms">
+              <span class="step-index">02</span>
+              <div><h3>导入前先预览</h3><p>学生名单自动去重；座位表识别讲台、侧座与过道；课程表识别星期与节次。确认预览后再应用，不满意随时取消。</p></div>
+            </div>
+            <div class="transfer-step" data-reveal="left" style="--reveal-delay:180ms">
+              <span class="step-index">03</span>
+              <div><h3>一键导出，随时迁移</h3><p>完整备份导出 JSON，包含学生、积分、日程、课程表、标签、主题设置与归档；名单册、座位表、积分明细、课程表可导出 CSV。</p></div>
+            </div>
+          </div>
+          <div class="transfer-visual" data-reveal="right">
+            <div class="transfer-card table-card">
+              <div class="transfer-card-head"><span class="file-badge xlsx">XLSX</span> 学生名单.xlsx <span class="transfer-muted">示例模板</span></div>
+              <table class="mock-table" aria-label="学生名单示例">
+                <thead><tr><th>姓名</th><th>性别</th></tr></thead>
+                <tbody><tr><td>小禾</td><td>女</td></tr><tr><td>小满</td><td>男</td></tr><tr><td>小川</td><td>男</td></tr><tr><td>小舟</td><td>女</td></tr></tbody>
+              </table>
+              <div class="transfer-card-foot">自动跳过表头 · 支持 UTF-8 / GBK</div>
+            </div>
+            <div class="transfer-connector" aria-hidden="true"><span>导入预览后确认</span><i>↓</i></div>
+            <div class="transfer-card result-card">
+              <div class="transfer-card-head"><span class="file-badge app">看板</span> 学生数据管理 <span class="transfer-chip">已导入 4 人</span></div>
+              <div class="result-rows" id="transferDemoRows" aria-hidden="true"></div>
+              <div class="transfer-card-foot">重复姓名不重复添加 · 导入需管理员验证</div>
+            </div>
+          </div>
+        </div>
+        <div class="compare-strip" data-reveal>
+          <div><span class="strip-label">逐个手输</span><strong>一节课的名单，可能要敲上十分钟</strong></div>
+          <div class="strip-arrow" aria-hidden="true">→</div>
+          <div class="strip-win"><span class="strip-label good">模板导入</span><strong>准备好表格，预览确认后一次到位</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 主题实时切换 ============ -->
+    <section class="section section-themes" id="themes">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div class="eyebrow">主题实时体验</div>
+          <h2>同一块看板，<br/>三种气质。</h2>
+          <p>点一下，模拟看板就会换一套色彩语言。喜欢克制蓝白、宣纸墨色，还是通透的液态玻璃？现场试过就知道。</p>
+        </div>
+        <div class="theme-lab" data-reveal>
+          <div class="theme-controls">
+            <div class="theme-control-label">主题样式</div>
+            <div class="theme-demo-tabs" role="group" aria-label="主题样式">
+              <button class="theme-demo-btn is-active" type="button" data-demo-theme="original" aria-pressed="true"><span class="swatch-dot original"></span>原版样式</button>
+              <button class="theme-demo-btn" type="button" data-demo-theme="ink" aria-pressed="false"><span class="swatch-dot ink"></span>水墨样式</button>
+              <button class="theme-demo-btn" type="button" data-demo-theme="liquid" aria-pressed="false"><span class="swatch-dot liquid"></span>液态玻璃</button>
+            </div>
+            <div class="theme-control-label">或者，选一个单色主题色</div>
+            <div class="theme-color-dots" role="group" aria-label="单色主题颜色">
+              <button class="color-dot-btn" type="button" data-demo-color="#3D5FC4" style="--dot:#3D5FC4" aria-label="靛青单色主题" aria-pressed="false"><i></i><span>靛青</span></button>
+              <button class="color-dot-btn" type="button" data-demo-color="#267C5D" style="--dot:#267C5D" aria-label="竹青单色主题" aria-pressed="false"><i></i><span>竹青</span></button>
+              <button class="color-dot-btn" type="button" data-demo-color="#B5473A" style="--dot:#B5473A" aria-label="朱砂单色主题" aria-pressed="false"><i></i><span>朱砂</span></button>
+              <button class="color-dot-btn" type="button" data-demo-color="#7A4E79" style="--dot:#7A4E79" aria-label="紫檀单色主题" aria-pressed="false"><i></i><span>紫檀</span></button>
+            </div>
+            <div class="theme-info" aria-live="polite">
+              <h3 id="themeDemoName">原版样式</h3>
+              <p id="themeDemoDesc">保留熟悉的蓝白节奏，把讲台的紫色渐变换成更克制的靛蓝与藏青，像一间收拾得刚刚好的教室。</p>
+            </div>
+          </div>
+          <div class="theme-stage">
+            <div class="theme-preview" id="themePreview" data-preview-theme="original">
+              <div class="tp-top"><span class="tp-brand"><i></i>班级管理看板</span><span class="tp-pill">周三 · 08:20</span></div>
+              <div class="tp-main">
+                <div class="tp-card tp-seat-card">
+                  <div class="tp-card-title">座位图 <span>点击选择学生</span></div>
+                  <div class="tp-desk">讲　台</div>
+                  <div class="tp-seats" id="themeSeatGrid" aria-hidden="true"></div>
+                </div>
+                <div class="tp-side">
+                  <div class="tp-card tp-stat"><div class="tp-card-title">今日积分</div><div class="tp-big">+18</div><div class="tp-small">较昨日 +6</div><div class="tp-bar"><i></i></div></div>
+                  <div class="tp-card tp-tags"><div class="tp-card-title">快捷标签</div><div class="tp-tagrow"><span>课堂表现 +2</span><span>作业完成 +3</span></div><div class="tp-tagrow"><span>迟到 -2</span><span>朗读优秀 +2</span></div></div>
+                </div>
+              </div>
+              <div class="tp-bottom"><span>到班 23</span><span>离班 1</span><span>今日课程：语文 · 数学 · 英语</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 数据与对比 ============ -->
+    <section class="section section-numbers" id="advantages">
+      <div class="container">
+        <div class="numbers-head" data-reveal>
+          <div>
+            <div class="eyebrow">用事实说话</div>
+            <h2>没有花哨的承诺，<br/>只有每天用得上的实在。</h2>
+          </div>
+          <p>所有功能都在本地完成，不联网、不订阅、不上传班级数据。下面这些数字，来自看板本身。</p>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card" data-reveal><strong data-count="8">8</strong><span>大功能面板</span><small>点名 · 积分 · 早读 · 抽奖 · 分贝 · 学生 · 课程 · 设置</small></div>
+          <div class="stat-card" data-reveal style="--reveal-delay:80ms"><strong data-count="3">3</strong><span>套主题样式</span><small>原版 · 水墨 · 液态玻璃</small></div>
+          <div class="stat-card" data-reveal style="--reveal-delay:160ms"><strong data-count="8">8</strong><span>个预设主题色</span><small>另支持任意自定义取色</small></div>
+          <div class="stat-card" data-reveal style="--reveal-delay:240ms"><strong data-count="0">0</strong><span>外部 CDN 依赖</span><small>断网也能完整打开</small></div>
+        </div>
+        <div class="table-scroll" data-reveal>
+          <table class="compare-table">
+            <caption>不同课堂场景下的选择对比</caption>
+            <thead><tr><th>场景</th><th>纸质 / 零散工具</th><th>在线网页工具</th><th>班级管理看板</th></tr></thead>
+            <tbody>
+              <tr><th>教室断网</th><td>能用，但统计靠手算</td><td class="no">打不开或功能受限</td><td class="yes">✓ 本地文件直接运行</td></tr>
+              <tr><th>希沃大屏</th><td>字小、信息分散</td><td>页面缩放不稳定</td><td class="yes">✓ 大按钮、座位图可整页放大</td></tr>
+              <tr><th>冰点还原</th><td>纸质易丢失</td><td>云端数据不在本地</td><td class="yes">✓ 数据目录可放非还原盘 + 备份导出</td></tr>
+              <tr><th>换设备 / 换教室</th><td>重新抄写</td><td>依赖账号与平台</td><td class="yes">✓ JSON 备份 + CSV 表格导入导出</td></tr>
+              <tr><th>视觉疲劳</th><td>—</td><td>样式固定</td><td class="yes">✓ 三套主题样式 + 单色主题</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 三步上手 ============ -->
+    <section class="section section-start" id="start">
+      <div class="container">
+        <div class="section-head center" data-reveal>
+          <div class="eyebrow">三步上手</div>
+          <h2>把看板，放到讲台上。</h2>
+          <p>不需要安装服务器，不需要注册账号。拿到看板源码，双击启动器就能开始。</p>
+        </div>
+        <div class="start-steps">
+          <article class="start-card" data-reveal>
+            <span class="start-num">01</span>
+            <h3>获取脱敏源码</h3>
+            <p>从 GitHub 仓库 <code>main</code> 分支下载 ZIP 或 <code>git clone</code>。仓库只包含程序与界面，不含任何真实学生数据。</p>
+            <a class="text-link" href="https://github.com/TYDS2013/class/archive/refs/heads/main.zip" target="_blank" rel="noopener noreferrer">下载源码 ZIP <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="start-card" data-reveal style="--reveal-delay:100ms">
+            <span class="start-num">02</span>
+            <h3>解压到本地磁盘</h3>
+            <p>建议放在还原保护之外的磁盘目录（如 <code>D:\班级管理</code>），保持整个文件夹完整。双击 <code>启动看板.bat</code>，即用本地 Edge/Chrome 打开。</p>
+          </article>
+          <article class="start-card" data-reveal style="--reveal-delay:200ms">
+            <span class="start-num">03</span>
+            <h3>导入数据，开始使用</h3>
+            <p>第一次打开是干净的空看板。先设置管理员密码，再从“学生数据”导入名单或直接添加学生；课后记得导出完整 JSON 备份。</p>
+          </article>
+        </div>
+        <div class="start-cta" data-reveal>
+          <a class="btn btn-primary" href="https://github.com/TYDS2013/class" target="_blank" rel="noopener noreferrer">在 GitHub 查看源码 <span aria-hidden="true">↗</span></a>
+          <span>主页与源码同仓库：<code>docs</code> 分支展示主页，<code>main</code> 分支存放脱敏看板源码。</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="section section-faq" id="faq">
+      <div class="container faq-layout">
+        <div class="faq-head" data-reveal="left">
+          <div class="eyebrow">常见问题</div>
+          <h2>你可能想先问清楚的事。</h2>
+          <p>还有疑问？欢迎到 GitHub 仓库提交 Issue，或先下载源码在自己的电脑上打开看看。</p>
+          <a class="text-link" href="https://github.com/TYDS2013/class" target="_blank" rel="noopener noreferrer">前往 GitHub 仓库 <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="faq-list" data-reveal="right">
+          <details open>
+            <summary>看板必须联网吗？</summary>
+            <p>不需要。页面、样式、脚本、图标和主题预览都是本地文件，断网也能完整使用；只有主动点击 GitHub 链接时才需要网络。</p>
+          </details>
+          <details>
+            <summary>希沃白板开启冰点还原，数据会丢吗？</summary>
+            <p>启动器默认把浏览器数据保存在看板文件夹下的 <code>EdgeData</code> 中。只要把整个看板文件夹放在还原保护范围之外的磁盘（例如 D 盘），数据就能随文件夹保留。仍建议定期导出 JSON 备份，防止误删或更换设备时丢失。</p>
+          </details>
+          <details>
+            <summary>支持导入哪些文件？</summary>
+            <p>学生名单、座位表和课程表支持 <code>.xlsx</code> / <code>.xlsm</code>（读取第一个工作表）以及 <code>.csv</code> / <code>.tsv</code> / <code>.txt</code>（自动识别 UTF-8 与 GBK）。完整数据备份恢复使用 <code>.json</code>。旧版二进制 <code>.xls</code> 需先另存为 <code>.xlsx</code> 或 CSV。</p>
+          </details>
+          <details>
+            <summary>我的班级数据会被上传吗？</summary>
+            <p>不会。看板的数据存于本地浏览器目录中的 <code>EdgeData</code>，所有功能在本地运行，没有云端账号或数据上传逻辑。本页面本身也只是静态宣传页，不读取任何班级数据。</p>
+          </details>
+          <details>
+            <summary>怎么把数据迁移到另一台电脑？</summary>
+            <p>在原设备打开“导出 → 完整数据备份”得到 JSON 文件，复制到新设备后在新看板“导入 → 完整恢复”中选择该文件即可；如果只需要名单，也可以导出 / 导入学生名单表格。</p>
+          </details>
+          <details>
+            <summary>主题可以怎么换？</summary>
+            <p>设置中的“主题外观”提供原版、水墨、液态玻璃三套样式，以及由单一颜色派生整站色系的主题颜色。主题颜色与主题样式互斥，点击后立即生效并自动保存，也可以随时撤销。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 结尾 CTA ============ -->
+    <section class="final-cta">
+      <div class="final-glow" aria-hidden="true"></div>
+      <div class="container final-inner" data-reveal>
+        <div class="eyebrow light">下一节课，就能用上</div>
+        <h2>让讲台上的屏幕，<br/>真正帮上忙。</h2>
+        <p>离线可用 · 希沃大屏适配 · 数据本地可迁移 · 三套主题与单色主题</p>
+        <div class="hero-actions center">
+          <a class="btn btn-light" href="https://github.com/TYDS2013/class" target="_blank" rel="noopener noreferrer">查看 GitHub 源码 <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-outline-light" href="#top">回到顶部 <span aria-hidden="true">↑</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><path d="M6 10c4-1 7 0 10 2 3-2 6-3 10-2v12c-4-1-7 0-10 2-3-2-6-3-10-2V10Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M16 12v12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="6.5" r="2" fill="#e0a84a"/></svg>
+        </span>
+        <div><strong>班级管理看板</strong><span>把课堂的琐碎，留在讲台这一块屏上。</span></div>
+      </div>
+      <nav class="footer-nav" aria-label="页脚导航">
+        <a href="#why">为什么</a><a href="#features">功能</a><a href="#offline">离线</a><a href="#transfer">导入导出</a><a href="#themes">主题</a><a href="#faq">问答</a><a href="https://github.com/TYDS2013/class" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </nav>
+      <div class="footer-copy">
+        <span>© 2026 TYDS2013 · 班级管理看板 V2.1</span>
+        <span>本地离线 · 为课堂而生</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/main.js" defer></script>
+</body>
+</html>

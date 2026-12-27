@@ -1,0 +1,241 @@
+/* ============================================================
+ *  File/css/lottery.css —— 抽奖页 / 只读设置展示 / 页脚
+ *  来源：原 File/style.css 第 1833-2069 行
+ *  ⚠ 本文件按 index.html 中的顺序加载，顺序不可随意调整
+ * ============================================================ */
+/* ============================================================
+ *  抽奖页
+ * ============================================================ */
+#lotteryPanel { display: block; overflow: hidden; }
+
+.lottery-layout {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 8px;
+    height: 100%;
+    overflow: hidden;
+}
+
+.lottery-machine-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+.lottery-result-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.lottery-machine {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    padding: 20px;
+    min-height: 0;
+}
+
+.lottery-display {
+    width: 100%;
+    max-width: 520px;
+    min-height: 220px;
+    max-height: 60vh;
+    overflow-y: auto;
+    background: linear-gradient(135deg, var(--accent-soft) 0%, var(--accent-soft-2) 100%);
+    border: 4px solid var(--accent);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 30px;
+    box-shadow: 0 8px 32px rgba(var(--accent-rgb), 0.2),
+                inset 0 0 40px rgba(255,255,255,0.5);
+    position: relative;
+    overflow: hidden;
+}
+.lottery-display::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 3px,
+        rgba(var(--accent-rgb),0.03) 3px,
+        rgba(var(--accent-rgb),0.03) 6px
+    );
+    pointer-events: none;
+}
+
+.lottery-name {
+    font-size: 48px;
+    font-weight: 800;
+    color: var(--accent);
+    text-align: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    align-items: center;
+    z-index: 1;
+    position: relative;
+    flex-wrap: wrap;
+    word-break: break-all;
+    max-width: 100%;
+    line-height: 1.2;
+    max-height: 100%;
+    overflow-y: auto;
+}
+
+.lottery-winner {
+    display: inline-block;
+    padding: 4px 14px;
+    background: linear-gradient(135deg, var(--warn) 0%, var(--warn-strong) 100%);
+    color: var(--on-solid);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(var(--warn-rgb),0.4);
+    animation: winnerPop 0.4s ease;
+    white-space: nowrap;
+}
+
+@keyframes winnerPop {
+    from { transform: scale(0.5); opacity: 0; }
+    to   { transform: scale(1); opacity: 1; }
+}
+
+.lottery-controls {
+    display: flex;
+    gap: 12px;
+}
+.btn-lg {
+    padding: 14px 48px;
+    font-size: 18px;
+    font-weight: 700;
+    border-radius: 12px;
+    letter-spacing: 2px;
+    box-shadow: 0 4px 16px rgba(var(--success-rgb),0.4);
+}
+.btn-lg:disabled { opacity: 0.5; cursor: not-allowed; box-shadow: none; }
+
+.lottery-settings {
+    display: flex;
+    gap: 16px;
+    padding: 12px 0 0;
+    border-top: 1px solid var(--surface-3);
+    flex-wrap: wrap;
+}
+.lottery-setting-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.lottery-setting-item label {
+    font-size: 13px;
+    color: var(--text-2);
+    font-weight: 500;
+    white-space: nowrap;
+}
+.lottery-setting-item input {
+    width: 80px;
+    padding: 6px 10px;
+    border: 1px solid var(--border-strong);
+    border-radius: 6px;
+    font-size: 13px;
+    outline: none;
+    text-align: center;
+    font-family: inherit;
+}
+.lottery-setting-item input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px rgba(var(--accent-rgb),0.1);
+}
+
+.lottery-result-list {
+    flex: 1;
+    overflow-y: auto;
+    min-height: 0;
+}
+.lottery-result-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--surface-3);
+}
+.lottery-result-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--warn);
+    color: var(--on-solid);
+    font-weight: 700;
+    font-size: 12px;
+    flex-shrink: 0;
+}
+.lottery-result-name {
+    flex: 1;
+    font-weight: 600;
+    font-size: 14px;
+}
+.lottery-result-time {
+    font-size: 11px;
+    color: var(--text-3);
+}
+
+@media (max-width: 900px) {
+    .lottery-layout { grid-template-columns: 1fr; grid-template-rows: 1fr auto; }
+    .lottery-result-card { max-height: 40vh; }
+}
+
+/* ============================================================
+ *  只读设置展示
+ * ============================================================ */
+.lottery-setting-value {
+    display: inline-block;
+    min-width: 48px;
+    padding: 4px 12px;
+    background: var(--surface-3);
+    border-radius: 6px;
+    font-weight: 700;
+    color: var(--accent);
+    text-align: center;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+}
+
+.db-threshold-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 13px;
+    color: var(--text-2);
+    font-weight: 500;
+}
+.db-threshold-label strong {
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 14px;
+    min-width: 24px;
+    text-align: center;
+}
+
+.app-footer {
+    flex-shrink: 0;
+    height: 36px;
+    line-height: 36px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-3);
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 19px;
+}

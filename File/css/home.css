@@ -1,0 +1,280 @@
+/* ============================================================
+ *  File/css/home.css —— 首页 / 领奖台 / 时钟 / 班级日程 / 课程表
+ *  来源：原 File/style.css 第 1588-1832 行
+ *  ⚠ 本文件按 index.html 中的顺序加载，顺序不可随意调整
+ * ============================================================ */
+/* ============================================================
+ *  首页
+ * ============================================================ */
+#homePanel { display: block; overflow: hidden; }
+
+.home-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto 1fr;
+    gap: 8px;
+    height: 100%;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+.home-podium-card { grid-column: 1 / 2; grid-row: 1 / 2; }
+.home-clock-card  { grid-column: 2 / 3; grid-row: 1 / 2; }
+.home-schedule-card { grid-column: 2 / 3; grid-row: 2 / 4; }
+.home-coursetable-card { grid-column: 1 / 2; grid-row: 2 / 4; }
+
+@media (max-width: 900px) {
+    .home-layout { grid-template-columns: 1fr; }
+    .home-podium-card, .home-clock-card, .home-schedule-card, .home-coursetable-card {
+        grid-column: 1 / -1; grid-row: auto;
+    }
+}
+
+/* ---------- 领奖台 ---------- */
+.podium-wrap {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 20px 10px 10px;
+    min-height: 220px;
+    overflow-x: auto;
+}
+
+.podium-stage {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 10px;
+    max-width: 100%;
+}
+
+.podium-slot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    flex: 0 0 auto;
+    min-width: 90px;
+}
+
+.podium-persons {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 6px;
+}
+
+.podium-person {
+    text-align: center;
+    padding: 6px 8px;
+    border-radius: 12px;
+    min-width: 84px;
+    flex: 0 0 auto;
+    transition: transform 0.2s;
+}
+.podium-person:hover { transform: translateY(-3px); }
+
+.podium-medal { font-size: 32px; line-height: 1; margin-bottom: 6px; }
+.podium-name { font-weight: 700; font-size: 14px; color: var(--text); margin-bottom: 2px; }
+.podium-points { font-size: 12px; color: var(--accent); font-weight: 600; }
+
+.podium-block {
+    width: 90px;
+    min-width: 90px;
+    max-width: 90px;
+    flex: 0 0 90px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--on-solid);
+    border-radius: 6px 6px 0 0;
+    box-shadow: 0 -2px 12px rgba(0,0,0,0.1);
+}
+
+/* 同分并列过多且空间不足时：只保留第一位，其余在柱子下方提示人数 */
+.podium-slot.is-compact .podium-person:not(:first-child) { display: none; }
+.podium-tie-note {
+    display: none;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--text-3);
+    text-align: center;
+    white-space: nowrap;
+    margin-top: -4px;
+}
+.podium-slot.is-compact .podium-tie-note { display: block; }
+
+.block-1 {
+    height: 90px;
+    background: linear-gradient(180deg, var(--warn) 0%, var(--warn-strong) 100%);
+}
+.block-2 {
+    height: 60px;
+    background: linear-gradient(180deg, var(--text-4) 0%, var(--podium-silver-end) 100%);
+}
+.block-3 {
+    height: 40px;
+    background: linear-gradient(180deg, var(--podium-bronze) 0%, var(--podium-bronze-end) 100%);
+}
+
+.podium-person.place-1 .podium-name { color: var(--warn-text); font-size: 16px; }
+.podium-person.place-1 .podium-points { color: var(--warn); }
+
+/* ---------- 时钟 ---------- */
+.home-clock-display {
+    text-align: center;
+    padding: 12px 0;
+}
+.home-clock-time {
+    font-size: 48px;
+    font-weight: 800;
+    color: var(--accent);
+    letter-spacing: 2px;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+}
+.home-clock-date {
+    font-size: 14px;
+    color: var(--text-3);
+    margin-top: 6px;
+    font-weight: 500;
+}
+
+/* ---------- 班级日程 ---------- */
+.home-schedule-list {
+    flex: 1;
+    overflow-y: auto;
+    min-height: 0;
+}
+
+.schedule-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--surface-3);
+    transition: transform 0.15s ease, opacity 0.15s ease;
+}
+.schedule-item:last-child { border-bottom: none; }
+.schedule-item:hover { background: var(--surface-2); }
+
+.schedule-time {
+    flex: 0 0 auto;
+    min-width: 120px;
+    font-weight: 600;
+    color: var(--accent);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.3;
+}
+.schedule-content { flex: 1; min-width: 0; }
+.schedule-text { font-size: 13px; color: var(--text); margin-bottom: 2px; }
+.schedule-students {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 2px;
+}
+.schedule-student {
+    font-size: 11px;
+    padding: 1px 8px;
+    border-radius: 10px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 500;
+}
+
+.schedule-student-list {
+    max-height: 180px;
+    overflow-y: auto;
+    border: 1px solid var(--surface-3);
+    border-radius: 8px;
+    padding: 8px 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+.schedule-student-option {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    border-radius: 14px;
+    background: var(--surface-2);
+    cursor: pointer;
+    font-size: 12px;
+    transition: transform 0.15s ease, opacity 0.15s ease;
+}
+.schedule-student-option:hover { background: var(--accent-soft); }
+.schedule-student-option input { margin: 0; }
+.schedule-student-option:has(input:checked) {
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 600;
+}
+
+/* ---------- 课程表 ---------- */
+.home-coursetable-body {
+    flex: 1;
+    overflow-y: auto;
+    min-height: 0;
+}
+
+.course-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+.course-table th,
+.course-table td {
+    border: 1px solid var(--border);
+    padding: 8px 10px;
+    text-align: center;
+}
+.course-table th {
+    background: var(--surface-2);
+    font-weight: 600;
+    color: var(--text-2);
+    font-size: 12px;
+}
+.course-table .course-time-col {
+    font-weight: 600;
+    color: var(--text-2);
+    background: var(--surface-tint);
+    font-size: 12px;
+    min-width: 90px;
+}
+
+.course-table tr.course-row-current td {
+    background: var(--success-soft) !important;
+    color: var(--success-text-strong);
+    font-weight: 700;
+}
+.course-table tr.course-row-current .course-time-col {
+    background: var(--success-soft-hover) !important;
+    color: var(--success-text-strong);
+}
+
+.course-table tr.course-row-next td {
+    background: var(--warn-soft) !important;
+    color: var(--warn-text);
+    font-weight: 600;
+}
+.course-table tr.course-row-next .course-time-col {
+    background: var(--warn-soft-strong) !important;
+    color: var(--warn-text);
+}
+
+.course-preview-box {
+    max-height: 320px;
+    overflow: auto;
+    border: 1px solid var(--surface-3);
+    border-radius: 8px;
+    padding: 8px;
+    background: var(--surface-2);
+}

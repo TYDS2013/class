@@ -1,0 +1,6 @@
+# 本地数据、缓存与备份，不进入仓库
+/EdgeData/
+/data/class-data.json
+/backup/
+/.plan-mode/
+/.work/

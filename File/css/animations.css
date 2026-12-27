@@ -1,0 +1,214 @@
+/* ============================================================
+ *  File/css/animations.css —— 启动动画 / 轻量 GPU 动画 / hover / 希沃性能分级 / 减少动画
+ *  原则：只动画 transform 与 opacity；重效果（大面积模糊、阴影动画、布局属性）不做动画。
+ *  本文件按 index.html 顺序加载。
+ * ============================================================ */
+
+/* ---------- 启动动画：白屏停留更久 + 整页淡入 + 板块逐块放置 ---------- */
+:root {
+    --startup-veil-fade: 1.5s;
+    --startup-app-fade: 0.85s;
+    --block-enter-duration: 1.05s;
+    --block-enter-stagger: 180ms;
+    --block-enter-distance: 24px;
+}
+.startup-veil {
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    background: #ffffff;
+    opacity: 1;
+    pointer-events: none;
+    transition: opacity var(--startup-veil-fade) cubic-bezier(0.37, 0, 0.63, 1), visibility 0s linear 0s;
+}
+html.app-ready .startup-veil {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--startup-veil-fade) cubic-bezier(0.37, 0, 0.63, 1), visibility 0s linear var(--startup-veil-fade);
+}
+html.app-booting .app-container { opacity: 0; }
+html.app-ready .app-container {
+    opacity: 1;
+    transition: opacity var(--startup-app-fade) cubic-bezier(0.37, 0, 0.63, 1);
+}
+
+@keyframes blockPlaceIn {
+    0% {
+        opacity: 0;
+        transform: translateY(var(--block-enter-distance, 24px)) scale(0.982);
+    }
+    55% { opacity: 0.72; }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+html.app-ready.startup-blocks .startup-enter {
+    animation: blockPlaceIn var(--block-enter-duration) cubic-bezier(0.25, 0.46, 0.45, 0.94) backwards;
+    animation-delay: calc(var(--enter-order, 0) * var(--block-enter-stagger));
+}
+/* 放大按钮固定在视口右下角；开屏板块动画期间先隐藏，避免受 card transform 影响 */
+html.startup-blocks .seat-zoom-btn { opacity: 0; visibility: hidden; pointer-events: none; }
+
+/* ---------- 通用过渡：只保留 transform / opacity ---------- */
+.btn,
+.tag-btn,
+.tab-nav-main .tab-btn,
+.seat-item,
+.settings-nav-item,
+.rank-row,
+.morning-tag-chip,
+.morning-marked-row,
+.student-table-row,
+.attendance-list .att-row,
+.schedule-item,
+.lottery-result-row,
+.transfer-item,
+.theme-style-option,
+.theme-color-swatch,
+.db-session-card,
+.card {
+    transition-property: transform, opacity;
+    transition-duration: 0.15s;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn {
+    transition-duration: 0.12s;
+}
+.btn:active { transform: scale(0.96); }
+.tag-btn:active { transform: scale(0.95); }
+.tab-nav-main .tab-btn { transition-duration: 0.16s; }
+.tab-nav-main .tab-btn.active { transform: translateY(-1px); }
+.seat-item { transition-duration: 0.16s; }
+.seat-item:active { transform: scale(0.96); }
+.settings-nav-item { transition-duration: 0.16s; }
+.settings-nav-item.active { padding-left: 18px; transform: translateX(2px); }
+
+/* ---------- 弹窗：轻量缩放 + 淡入，无抖动、无滤镜动画 ---------- */
+.modal-overlay { animation: modalFadeIn 0.18s ease-out both; }
+@keyframes modalFadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+.modal-box { animation: modalPopIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes modalPopIn {
+    0%   { opacity: 0; transform: scale(0.93) translateY(6px); }
+    68%  { opacity: 1; transform: scale(1.012) translateY(0); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+.toast { animation: toastSlideIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes toastSlideIn {
+    from { opacity: 0; transform: translateX(24px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+.panel-content { animation: panelFadeIn 0.14s ease-out both; }
+@keyframes panelFadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+/* 领奖台 / 抽奖：仅 transform / opacity，短时长 */
+.podium-person { animation: podiumRise 0.3s ease-out backwards; }
+@keyframes podiumRise {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+.podium-block { animation: podiumGrow 0.3s ease-out backwards; transform-origin: bottom; }
+@keyframes podiumGrow {
+    from { opacity: 0; transform: scaleY(0.35); }
+    to   { opacity: 1; transform: scaleY(1); }
+}
+.lottery-winner { animation: winnerPop 0.36s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+@keyframes winnerPop {
+    0%   { opacity: 0; transform: scale(0.6); }
+    68%  { opacity: 1; transform: scale(1.06); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+.course-table tr.course-row-current td {
+    background: var(--success-soft) !important;
+    color: var(--success-text-strong);
+    font-weight: 700;
+}
+.db-warn-row.critical { background: rgba(var(--danger-rgb), 0.1); }
+
+/* ---------- 低配 / 希沃触摸设备：保留轻量反馈，缩短时长，禁用重效果 ---------- */
+html.perf-low {
+    --startup-veil-fade: 1.05s;
+    --startup-app-fade: 0.6s;
+    --block-enter-duration: 0.72s;
+    --block-enter-stagger: 125ms;
+    --block-enter-distance: 14px;
+}
+html.perf-low .modal-overlay { animation-duration: 0.13s; }
+html.perf-low .modal-box { animation: modalPopInSoft 0.18s ease-out both; }
+@keyframes modalPopInSoft {
+    from { opacity: 0; transform: scale(0.965); }
+    to   { opacity: 1; transform: scale(1); }
+}
+html.perf-low .toast { animation-duration: 0.16s; }
+html.perf-low .panel-content { animation-duration: 0.11s; }
+html.perf-low .podium-person,
+html.perf-low .podium-block { animation-duration: 0.2s; }
+html.perf-low .lottery-winner { animation-duration: 0.24s; }
+html.perf-low .seat-item.seat-anim { animation-duration: 0.18s; }
+html.perf-low .btn,
+html.perf-low .tag-btn,
+html.perf-low .tab-nav-main .tab-btn,
+html.perf-low .seat-item { transition-duration: 0.1s; }
+html.perf-low .btn:active,
+html.perf-low .tag-btn:active,
+html.perf-low .seat-item:active { transform: scale(0.94); }
+html.perf-low .modal-overlay {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+
+/* ---------- 仅在支持 hover 的精细指针设备上启用悬停反馈 ---------- */
+@media (hover: hover) and (pointer: fine) {
+    .btn:hover { transform: translateY(-1px); }
+    .tag-btn:hover { transform: translateY(-2px); }
+    .tab-nav-main .tab-btn:hover { transform: translateY(-1px); }
+    .seat-item:hover {
+        transform: translateY(-2px);
+        background: var(--surface-hover);
+    }
+    .rank-row:hover,
+    .morning-marked-row:hover,
+    .student-table-row:hover { background: var(--surface-2); }
+    .morning-tag-chip:hover { transform: translateY(-1px); }
+    .theme-style-option:hover,
+    .theme-color-swatch:hover { transform: translateY(-1px); }
+}
+
+/* ---------- 触摸设备：缩短轻量反馈，不做位移过大的悬停动画 ---------- */
+@media (hover: none), (pointer: coarse) {
+    .btn,
+    .tag-btn,
+    .tab-nav-main .tab-btn,
+    .seat-item,
+    .settings-nav-item { transition-duration: 0.1s; }
+    .btn:active,
+    .tag-btn:active,
+    .seat-item:active { transform: scale(0.94); }
+    .transfer-item:active,
+    .theme-style-option:active,
+    .theme-color-swatch:active { transform: scale(0.98); }
+}
+
+/* ---------- 尊重系统「减少动画」偏好 ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .startup-veil { display: none !important; }
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+@media (max-width: 1024px) {
+    .card { transition: none; }
+}

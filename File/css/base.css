@@ -4,6 +4,12 @@
  *  ⚠ 本文件按 index.html 中的顺序加载，顺序不可随意调整
  * ============================================================ */
 /* ============================================================
+ *  内置圆体：寒蝉圆黑体 ChillRoundGothic（SIL OFL 1.1，见 File/fonts/License.txt）
+ * ============================================================ */
+@font-face { font-family: 'ChillRoundGothic'; src: url('../fonts/ChillRoundGothic-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'ChillRoundGothic'; src: url('../fonts/ChillRoundGothic-Bold.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+
+/* ============================================================
  *  style.css —— 班级管理看板
  * ============================================================ */
 
@@ -18,8 +24,7 @@ html, body {
 }
 
 body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-                 "Helvetica Neue", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+    font-family: "ChillRoundGothic", "YouYuan", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", Arial, sans-serif;
     background: var(--bg);
     color: var(--text);
 }
